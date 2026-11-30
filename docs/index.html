@@ -448,26 +448,110 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
 
         <div class="section" id="docusaurus">
           <h2>Docusaurus</h2>
-          <p>Docs written for <a href="https://docusaurus.io/" target="_blank" rel="noopener noreferrer">Docusaurus</a> render the way the site shows them, not as raw syntax:</p>
-          <ul>
-            <li><strong>Admonitions</strong> — <code>:::note</code>, <code>:::tip</code>, <code>:::info</code>, <code>:::warning</code> and <code>:::danger</code> (and <code>:::caution</code>), with their titles.</li>
-            <li><strong>Tabs</strong> — <code>&lt;Tabs&gt;</code> and <code>&lt;TabItem&gt;</code> become tabs you can switch between.</li>
-            <li><strong>Code blocks</strong> — <code>title="…"</code> captions, highlighted lines from <code>{1,3-5}</code>, and <code>// highlight-next-line</code>, <code>highlight-start</code> and <code>highlight-end</code> comments.</li>
-            <li><strong>Headings</strong> — custom ids such as <code>## Setup {#setup}</code>, so links to them land in the right place.</li>
-            <li><strong>Front matter</strong> — <code>title</code> becomes the page title (unless <code>hide_title</code>), with the date, authors and tags beneath; site-only keys such as <code>slug</code> and <code>sidebar_position</code> are hidden.</li>
-            <li><strong>MDX</strong> — <code>import</code> and <code>export</code> lines and <code>{/* comments */}</code> are left out of the page.</li>
-          </ul>
-          <div class="callout">
-            <span class="callout-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="16" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-          </span>
-            <p><strong>Not supported yet:</strong> <code>.mdx</code> files. They open as code rather than as a rendered page, and Read as Book skips them. The syntax above renders in <code>.md</code> files.</p>
+          <p>Docs written for <a href="https://docusaurus.io/" target="_blank" rel="noopener noreferrer">Docusaurus</a> render the way the site shows them, not as raw syntax. Your server&rsquo;s own web pages still show this syntax as plain text, because Gitea and Forgejo don&rsquo;t render Docusaurus.</p>
+        </div>
+
+        <div class="section" id="markdown-admonitions">
+          <h2>Admonitions</h2>
+          <p>
+            <code>:::note</code>, <code>:::tip</code>, <code>:::info</code>, <code>:::warning</code> and <code>:::danger</code> draw as callouts, like alerts. <code>:::caution</code> reads as a warning. A title goes after the type, or in brackets.
+          </p>
+          <div class="code-block">
+            <pre><code>:::tip Pull a small model first
+Start with a 1B model, then go bigger.
+:::
+
+::::info[Nested]
+:::warning
+Give the outer one more colons.
+:::
+::::</code></pre>
           </div>
-          <p>Point <a href="#reading">Read as Book</a> at a project&rsquo;s <code>docs</code> folder to read it front to back.</p>
+          <p class="docs-note">
+            Admonitions work inside lists and quotes too. A type Docusaurus doesn&rsquo;t have shows its content without the markers.
+          </p>
+        </div>
+
+        <div class="section" id="markdown-tabs">
+          <h2>Tabs</h2>
+          <p>
+            <code>&lt;Tabs&gt;</code> and <code>&lt;TabItem&gt;</code> draw as a row of tabs above the one you&rsquo;re reading. Tap a tab to switch. The tab marked <code>default</code> (or named by <code>defaultValue</code>) shows first, and tabs that share a <code>groupId</code> switch together, so picking <em>Python</em> once shows Python everywhere on the page.
+          </p>
+          <div class="code-block">
+            <pre><code>&lt;Tabs groupId="language"&gt;
+  &lt;TabItem value="bash" label="Bash" default&gt;
+    ```bash
+    curl http://localhost:11434/api/tags
+    ```
+  &lt;/TabItem&gt;
+  &lt;TabItem value="python" label="Python"&gt;
+    ```python
+    requests.get("http://localhost:11434/api/tags")
+    ```
+  &lt;/TabItem&gt;
+&lt;/Tabs&gt;</code></pre>
+          </div>
+          <p class="docs-note">
+            With VoiceOver, each tab is a button that says whether it&rsquo;s selected and where it sits in the row.
+          </p>
+        </div>
+
+        <div class="section" id="markdown-code">
+          <h2>Code titles, highlights and line numbers</h2>
+          <p>
+            <code>title="src/app.js"</code> shows the file name above the code. Lines marked in the fence, like <code>{1,4-6}</code>, or with a <code>highlight-next-line</code>, <code>highlight-start</code> or <code>highlight-end</code> comment, draw with a tinted band and a bar at the left edge. The comments themselves don&rsquo;t show. <code>showLineNumbers</code> adds a column of line numbers, and <code>showLineNumbers=12</code> starts it at 12.
+          </p>
+          <div class="code-block">
+            <pre><code>```js title="src/app.js" {2} showLineNumbers
+import { run } from "./run";
+run();
+// highlight-next-line
+export default run;
+```</code></pre>
+          </div>
+          <p class="docs-note">
+            Copying the code copies only the code, never the numbers, and VoiceOver reads only the code. A title over a Mermaid block is left off: it draws as a diagram, not code.
+          </p>
+        </div>
+
+        <div class="section" id="markdown-front-matter">
+          <h2>Page front matter</h2>
+          <p>
+            When the front matter is a Docusaurus page&rsquo;s, GitBoba shows it the way the site does instead of as a table:
+          </p>
+          <ul>
+            <li><strong>Title</strong> — <code>title</code> becomes the page heading, unless the page starts with its own <code>#</code> heading or sets <code>hide_title: true</code>.</li>
+            <li><strong>Byline</strong> — the <code>date</code> and <code>authors</code> under the title.</li>
+            <li><strong>Tags</strong> — <code>tags</code> listed at the end of the page.</li>
+          </ul>
+          <p class="docs-note">
+            Keys that only build the site, such as <code>slug</code> and <code>sidebar_position</code>, show nothing. Other front matter still folds into a table, as on your server.
+          </p>
+        </div>
+
+        <div class="section" id="markdown-headings">
+          <h2>Heading ids and the table of contents</h2>
+          <p>
+            <code>## Install {#install}</code> shows as <em>Install</em>, and links to <code>#install</code> jump to it. A <code>&lt;TOCInline /&gt;</code> is hidden: GitBoba already has an outline for every document, so a second table of contents on the page would only repeat it.
+          </p>
+        </div>
+
+        <div class="section" id="markdown-mdx">
+          <h2>MDX imports and comments</h2>
+          <p><code>import Tabs from '@theme/Tabs';</code> and other <code>import</code> and <code>export</code> lines, and <code>{/* comments */}</code>, are left out of the page.</p>
+        </div>
+
+        <div class="section" id="markdown-not-supported">
+          <h2>Not supported yet</h2>
+          <ul>
+            <li><strong><code>.mdx</code> files</strong> — they open as code rather than as a rendered page, and Read as Book skips them. Everything above renders in <code>.md</code> files.</li>
+            <li><strong>Site images</strong> — paths like <code>/img/logo.png</code> point into the site&rsquo;s <code>static</code> folder, which GitBoba doesn&rsquo;t know about.</li>
+            <li><strong><code>&lt;DocCardList /&gt;</code></strong> and other React components.</li>
+            <li><strong>Live code editors</strong> — <code>```jsx live</code> shows as plain code.</li>
+            <li><strong>Links by slug</strong> — links to another doc&rsquo;s <code>slug</code> or <code>id</code> rather than its file path.</li>
+            <li><strong><code>authors.yml</code></strong> — authors show as written in the page.</li>
+          </ul>
+          <p>Something drawing wrong? Use the <a href="https://github.com/MiguelAPerez/gitboba/issues/new?template=markdown_rendering.yml">Markdown rendering</a> issue template. To read a project&rsquo;s <code>docs</code> folder front to back, point <a href="#reading">Read as Book</a> at it.</p>
         </div>
       </article>
 
