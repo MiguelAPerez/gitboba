@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/prose.css">
-  <link rel="stylesheet" href="/css/docs.css">
+  <link rel="stylesheet" href="/css/docs.css?v=20261129b">
   <link rel="stylesheet" href="/css/api.css?v=20260806">
 </head>
 <body>
@@ -34,12 +34,17 @@
   <div class="docs-shell">
 
     <aside class="docs-sidebar" id="docsSidebar">
-      <div class="docs-sidebar-label">Documentation</div>
       <nav class="docs-nav" aria-label="Documentation sections">
+        <div class="docs-nav-group">Get started</div>
         <a href="#overview" class="docs-nav-item" data-page="overview">Overview</a>
-        <a href="/docs/getting-started/" class="docs-nav-item">Getting Started</a>
-        <a href="#supporter" class="docs-nav-item" data-page="supporter">Supporter</a>
-        <a href="#deep-links" class="docs-nav-item" data-page="deep-links">Deep Links</a>
+        <a href="/docs/getting-started/" class="docs-nav-item">Getting started</a>
+        <div class="docs-nav-group">Use GitBoba</div>
+        <a href="#working-copies" class="docs-nav-item" data-page="working-copies">Working copies</a>
+        <a href="#reading" class="docs-nav-item" data-page="reading">Reading</a>
+        <a href="#markdown" class="docs-nav-item" data-page="markdown">Markdown support</a>
+        <a href="#appearance" class="docs-nav-item" data-page="appearance">Appearance &amp; settings</a>
+        <div class="docs-nav-group">Connect</div>
+        <a href="#deep-links" class="docs-nav-item" data-page="deep-links">Deep links</a>
         <div class="docs-nav-sub" id="deepLinksSub">
           <a href="#deep-links-url-scheme" data-sub="deep-links-url-scheme">URL scheme</a>
           <a href="#deep-links-routes" data-sub="deep-links-routes">Routes</a>
@@ -47,7 +52,9 @@
           <a href="#deep-links-open-wrapper" data-sub="deep-links-open-wrapper">Open wrapper</a>
           <a href="#deep-links-site-integration" data-sub="deep-links-site-integration">Site integration</a>
         </div>
-        <a href="#api-compatibility" class="docs-nav-item" data-page="api-compatibility">API Compatibility</a>
+        <a href="#api-compatibility" class="docs-nav-item" data-page="api-compatibility">API coverage</a>
+        <div class="docs-nav-group">Support</div>
+        <a href="#supporter" class="docs-nav-item" data-page="supporter">Supporter &amp; beta</a>
       </nav>
     </aside>
 
@@ -73,6 +80,9 @@
             <li><strong>Explore</strong> — organizations, teams, webhooks, and labels</li>
             <li><strong>Repos</strong> — branches, commits, file tree, PRs, and issues</li>
             <li><strong>Actions</strong> — live workflow runs, logs, and artifacts</li>
+            <li><strong>Projects</strong> — kanban boards on Gitea 28 and later</li>
+            <li><strong>Working Copies</strong> — edit a branch on your device, find and replace, commit and push</li>
+            <li><strong>Reading</strong> — Markdown with an outline and find in page, docs folders as books, files as slides</li>
             <li><strong>Demo</strong> — sample server on device, no account (1.18+)</li>
           </ul>
         </div>
@@ -88,13 +98,13 @@
 
         <div class="section">
           <h2>In this documentation</h2>
-          <p>Use the sidebar to navigate between sections. <strong>Getting Started</strong> covers Gitea, Forgejo, Codeberg, and Demo setup. <strong>Supporter</strong> explains the optional one-time purchase. <strong>Deep Links</strong> explains how to open GitBoba from links on the web. <strong>API Compatibility</strong> tracks which Gitea/Forgejo API areas the app currently supports.</p>
+          <p>Use the sidebar to navigate between sections. <strong>Getting started</strong> covers Gitea, Forgejo, Codeberg, and Demo setup. <strong>Working copies</strong>, <strong>Reading</strong>, <strong>Markdown support</strong> and <strong>Appearance &amp; settings</strong> walk through editing on your device, reading docs, and making the app your own. <strong>Deep links</strong> explains how to open GitBoba from links on the web, and <strong>API coverage</strong> tracks which Gitea/Forgejo API areas the app currently supports. <strong>Supporter &amp; beta</strong> covers the optional purchase and the TestFlight beta.</p>
         </div>
       </article>
 
       <!-- GETTING STARTED -->
       <article class="docs-page" id="getting-started" data-page="getting-started">
-        <h1>Getting Started</h1>
+        <h1>Getting started</h1>
         <p class="page-intro">
           Connect GitBoba to Gitea or Forgejo in a few steps, or use Demo mode with no server. All credentials stay on your device — nothing is sent to any third-party server. See also the dedicated <a href="/docs/getting-started/">Getting Started</a> page.
         </p>
@@ -115,14 +125,14 @@
             <div class="docs-step-num">2</div>
             <div class="docs-step-body">
               <h3>Generate an API token</h3>
-              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong>. Grant the scopes you need (typically <code>read:repository</code> at minimum).</p>
+              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong>. Grant <code>read</code> access to what you want to browse. To commit and push from a working copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
             </div>
           </div>
           <div class="docs-step">
             <div class="docs-step-num">3</div>
             <div class="docs-step-body">
               <h3>Add your server</h3>
-              <p>Open GitBoba and tap <strong>Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code>) and paste the API token. Subpath installations like <code>https://git.example.com/gitea</code> are supported.</p>
+              <p>Open GitBoba and tap <strong>Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code>) and paste the API token. Subpath installations like <code>https://git.example.com/gitea</code> are supported. Behind Authelia, Authentik, Cloudflare Access or oauth2-proxy? See <a href="/docs/getting-started/#sign-in-proxy">Servers behind a sign-in page</a>.</p>
             </div>
           </div>
           <div class="docs-step">
@@ -150,7 +160,7 @@
 
       <!-- DEEP LINKS -->
       <article class="docs-page" id="deep-links" data-page="deep-links">
-        <h1>Deep Links</h1>
+        <h1>Deep links</h1>
         <p class="page-intro">
           Open repos, pull requests, issues, and commits directly in GitBoba — from your website, Home Screen widgets, Shortcuts, or the iOS share sheet.
         </p>
@@ -332,9 +342,177 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
         </div>
       </article>
 
+      <!-- WORKING COPIES -->
+      <article class="docs-page" id="working-copies" data-page="working-copies">
+        <h1>Working copies</h1>
+        <p class="page-intro">
+          A working copy is a branch of a repository downloaded to your iPhone or iPad. Edit it offline in the code browser, find and replace across every file, then commit and push when you&rsquo;re ready. Working copies are free.
+        </p>
+
+        <div class="section">
+          <h2>Start a copy</h2>
+          <p>Open a repository and tap <strong>Working Copies</strong> in its <strong>More</strong> section, then <strong>+</strong>. Pick a <strong>Branch</strong>, and under <strong>Download</strong> choose <strong>Everything</strong> or <strong>Choose Folders</strong>; files outside the folders you choose stay on the server.</p>
+          <p>The copy lands in <strong>Files › On My iPhone › GitBoba</strong> (or On My iPad), so other apps can open the same files. To keep it somewhere else, such as iCloud Drive, tap <strong>Link External Folder…</strong> and pick an empty folder. Removing a linked copy later only unlinks it; the files stay where they are.</p>
+          <p>All your copies are under <strong>Profile → ⋯ → Working Copies</strong>, on iPad in the sidebar, and on the Home card once you have one.</p>
+          <div class="callout">
+            <span class="callout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </span>
+            <p>Files in a working copy can be opened from the Files app by anyone using the device while it&rsquo;s unlocked, even with App Lock on.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Edit and review your changes</h2>
+          <p>Each copy has <strong>Files</strong> and <strong>Changes</strong>. Changed lines get a bar in the editor&rsquo;s gutter; tap one to peek at the change against the server&rsquo;s version, step through changes with ‹ ›, and <strong>Revert This Change</strong> with Undo afterwards. <strong>Changes</strong> lists every file you&rsquo;ve modified, added or deleted, and opens each one as a diff.</p>
+        </div>
+
+        <div class="section" id="find-in-files">
+          <h2>Find in Files and Replace</h2>
+          <p>In a copy&rsquo;s code browser, open the <strong>⋯</strong> menu and choose <strong>Find in Files</strong> (<kbd>⇧⌘F</kbd> with a keyboard). Matches are listed by file. Use <strong>Aa</strong> for Match Case, <strong>ab</strong> for Whole Word and <strong>.*</strong> for regular expressions, and <strong>Files to Include and Exclude</strong> to narrow the search with patterns like <code>*.swift, src/</code>.</p>
+          <p>Tap the chevron beside the field to show <strong>Replace with</strong> (use <code>$1</code> for a group in regex mode). Replace one line, one file, or <strong>Replace All</strong>; untick any line you want to keep. When it&rsquo;s done, <strong>Review in Changes</strong> shows what was replaced.</p>
+        </div>
+
+        <div class="section">
+          <h2>Sync, commit and push</h2>
+          <p><strong>Sync</strong> checks the server for new commits. When the branch has moved on, the button shows how many, and <strong>Pull</strong> brings them in; anything it replaces can be put back with Undo.</p>
+          <p><strong>Commit</strong> opens <strong>Commit Changes</strong>: write a message, commit to <strong>This Branch</strong> or a <strong>New Branch</strong>, then <strong>Commit &amp; Push</strong> or <strong>Commit &amp; Open Pull Request</strong>. The push is one atomic commit: if a file changed on the server since your last sync, nothing is written, and GitBoba offers to pull and compare, commit the other files, or overwrite the server&rsquo;s version.</p>
+          <p>Pushing needs a token with <code>write:repository</code>.</p>
+        </div>
+
+        <div class="section">
+          <h2>Resolve conflicts</h2>
+          <p>Files changed both on your device and on the server are marked <strong>!</strong>. Tap one and choose <strong>Compare</strong> to pick Mine, Theirs or both for each change, <strong>Take Theirs</strong>, <strong>Save Mine as a Copy</strong>, or <strong>Keep Mine (Overwrite)</strong>.</p>
+        </div>
+      </article>
+
+      <!-- READING -->
+      <article class="docs-page" id="reading" data-page="reading">
+        <h1>Reading</h1>
+        <p class="page-intro">
+          GitBoba renders Markdown from your server and your working copies, with tools for long documents, docs folders and talks. All of it is free. For which syntax is supported, including Docusaurus, see <a href="#markdown">Markdown support</a>.
+        </p>
+
+        <div class="section">
+          <h2>Reading tools</h2>
+          <ul>
+            <li><strong>Outline</strong> — jump to any heading. In a working copy, it also lists the notes that link to this one under <strong>Linked From</strong>.</li>
+            <li><strong>Find in Page</strong> — search the document, with next and previous match.</li>
+            <li><strong>Focus</strong> — hide the toolbars; <strong>Show Toolbars</strong> brings them back.</li>
+            <li><strong>Link peeks and footnotes</strong> — long-press a link to another file to peek at it without leaving the page; footnotes open in a popover.</li>
+            <li><strong>Task boxes</strong> — tick a checkbox on the rendered page and the file is updated.</li>
+            <li><strong>Pick up where you left off</strong> — documents reopen at the place you stopped, and the <strong>Continue Reading</strong> card on Home lists what you read last.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>Read a folder as a book</h2>
+          <p>Any folder with Markdown files can be read as a book: choose <strong>Read as Book</strong> from the folder&rsquo;s menu, in a repository or a working copy. <strong>Contents</strong> lists every page.</p>
+        </div>
+
+        <div class="section">
+          <h2>Present as slides</h2>
+          <p>When a Markdown file has more than one slide, the preview shows <strong>Present</strong>. A line of three or more dashes (<code>---</code>) starts a new slide; without any, each <code>#</code> and <code>##</code> heading does.</p>
+          <p>Swipe, or use <kbd>←</kbd> <kbd>→</kbd> and <kbd>Space</kbd> on a keyboard. <strong>Slide Overview</strong> (<kbd>⌘G</kbd>) shows every slide, and <kbd>Esc</kbd> stops presenting. Connect a display or AirPlay and the slides go there, while your device shows the next slide.</p>
+        </div>
+
+        <div class="section">
+          <h2>Search notes</h2>
+          <p>In a working copy, <strong>Search Notes</strong> searches the text of every Markdown file in the copy.</p>
+        </div>
+      </article>
+
+      <!-- MARKDOWN SUPPORT -->
+      <article class="docs-page" id="markdown" data-page="markdown">
+        <h1>Markdown support</h1>
+        <p class="page-intro">
+          GitBoba draws Markdown itself, natively, the way your Gitea or Forgejo server renders it — plus the extras docs sites use, so a project&rsquo;s documentation reads properly on your phone.
+        </p>
+
+        <div class="section">
+          <h2>What your server renders</h2>
+          <ul>
+            <li><strong>GitHub-flavoured Markdown</strong> — tables, task lists, strikethrough, autolinks and footnotes.</li>
+            <li><strong>Alerts</strong> — <code>&gt; [!NOTE]</code>, <code>[!TIP]</code>, <code>[!IMPORTANT]</code>, <code>[!WARNING]</code> and <code>[!CAUTION]</code>.</li>
+            <li><strong>Math</strong> — TeX in <code>$…$</code>, <code>$$…$$</code> and <code>math</code> code blocks.</li>
+            <li><strong>Mermaid</strong> — flowcharts, sequence, git graph, state, class, ER, pie, timeline, mind map and Gantt diagrams, drawn natively. Tap one for full screen and pinch to zoom.</li>
+            <li><strong>README HTML</strong> — <code>&lt;details&gt;</code>, images, alignment and badges.</li>
+            <li><strong>Wiki links and front matter</strong> — <code>[[Page]]</code> links, and YAML front matter kept out of the page.</li>
+            <li><strong>References</strong> — <code>#12</code>, <code>@user</code> and commit links open in the app.</li>
+          </ul>
+        </div>
+
+        <div class="section" id="docusaurus">
+          <h2>Docusaurus</h2>
+          <p>Docs written for <a href="https://docusaurus.io/" target="_blank" rel="noopener noreferrer">Docusaurus</a> render the way the site shows them, not as raw syntax:</p>
+          <ul>
+            <li><strong>Admonitions</strong> — <code>:::note</code>, <code>:::tip</code>, <code>:::info</code>, <code>:::warning</code> and <code>:::danger</code> (and <code>:::caution</code>), with their titles.</li>
+            <li><strong>Tabs</strong> — <code>&lt;Tabs&gt;</code> and <code>&lt;TabItem&gt;</code> become tabs you can switch between.</li>
+            <li><strong>Code blocks</strong> — <code>title="…"</code> captions, highlighted lines from <code>{1,3-5}</code>, and <code>// highlight-next-line</code>, <code>highlight-start</code> and <code>highlight-end</code> comments.</li>
+            <li><strong>Headings</strong> — custom ids such as <code>## Setup {#setup}</code>, so links to them land in the right place.</li>
+            <li><strong>Front matter</strong> — <code>title</code> becomes the page title (unless <code>hide_title</code>), with the date, authors and tags beneath; site-only keys such as <code>slug</code> and <code>sidebar_position</code> are hidden.</li>
+            <li><strong>MDX</strong> — <code>import</code> and <code>export</code> lines and <code>{/* comments */}</code> are left out of the page.</li>
+          </ul>
+          <div class="callout">
+            <span class="callout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </span>
+            <p><strong>Not supported yet:</strong> <code>.mdx</code> files. They open as code rather than as a rendered page, and Read as Book skips them. The syntax above renders in <code>.md</code> files.</p>
+          </div>
+          <p>Point <a href="#reading">Read as Book</a> at a project&rsquo;s <code>docs</code> folder to read it front to back.</p>
+        </div>
+      </article>
+
+      <!-- APPEARANCE & SETTINGS -->
+      <article class="docs-page" id="appearance" data-page="appearance">
+        <h1>Appearance &amp; settings</h1>
+        <p class="page-intro">
+          Choose how code looks and how the app feels, and carry your setup to another device. The themes and fonts below are free.
+        </p>
+
+        <div class="section">
+          <h2>Code themes</h2>
+          <p>In <strong>Settings → Appearance</strong>, pick a <strong>Light Theme</strong> and a <strong>Dark Theme</strong>. Along with GitBoba&rsquo;s own, High Contrast and Color-Blind Safe themes, there&rsquo;s <strong>Nebula</strong>, made by GitBoba, and open-source palettes: Solarized, Catppuccin, One, Tokyo Night, Nord and Dracula. <strong>Credits</strong> names each project and its licence.</p>
+          <p>Turn on <strong>Match App to Code Theme</strong> to paint the whole app in your code theme, and set <strong>Accent</strong> to <strong>From Theme</strong> to tint buttons and links to match.</p>
+        </div>
+
+        <div class="section">
+          <h2>Fonts and layout</h2>
+          <p><strong>Settings → Code</strong> sets the font (System Mono, Atkinson Hyperlegible Mono, JetBrains Mono, Fira Code or IBM Plex Mono, with optional ligatures), code size and line spacing. Under <strong>Layout</strong>: wrap long lines, line numbers, highlight the current line, line and column, a column guide, and show invisibles.</p>
+        </div>
+
+        <div class="section">
+          <h2>Diffs</h2>
+          <p>On a wide screen, diffs open side by side; switch with <strong>Unified</strong> and <strong>Split</strong>. Step through changes with ‹ ›, and changed words are highlighted within each line.</p>
+        </div>
+
+        <div class="section">
+          <h2>Transfer settings</h2>
+          <p><strong>Settings → Transfer Settings</strong> shows a QR code with your appearance, code and accessibility settings and your bookmarks. On the other device, open the same screen and scan it; you see what will change before anything does.</p>
+          <p>You can include <strong>Accounts</strong> too, each server with its token and sign-in. Anyone who sees that code can sign in as you, so show it only to your own device. Private keys and App Lock never leave the device.</p>
+        </div>
+
+        <div class="section">
+          <h2>Files and logs</h2>
+          <ul>
+            <li><strong>Show Last Commit</strong> (Settings → Files &amp; Storage) shows the commit that last changed a file under its path.</li>
+            <li><strong>Copy File Path</strong> is in the menu wherever a file can be copied.</li>
+            <li><strong>Settings → Help &amp; Feedback → Logs</strong> keeps a log of server requests and sync, and can write it to a file to share with a bug report. Passwords, tokens and keys are removed from every line, and it never leaves your device unless you share it.</li>
+          </ul>
+        </div>
+      </article>
+
       <!-- SUPPORTER -->
       <article class="docs-page" id="supporter" data-page="supporter">
-        <h1>GitBoba Supporter <span class="docs-optional-tag">optional</span></h1>
+        <h1>Supporter &amp; beta <span class="docs-optional-tag">optional</span></h1>
         <p class="page-intro">
           GitBoba is a free client for your Gitea or Forgejo instance. An optional one-time <strong>Supporter</strong> lifetime in-app purchase (Apple App Store, StoreKit&nbsp;2) helps fund development and adds extra polish and workflows that exist only in GitBoba — not access to your server’s open-source features.
         </p>
@@ -354,6 +532,13 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
           </ul>
         </div>
 
+        <div class="section" id="supporter-testflight">
+          <h2>Try it free on TestFlight</h2>
+          <p>
+            Supporter isn&rsquo;t in the App Store version yet. You can try it, along with features that haven&rsquo;t reached the App Store, in the <a href="/beta/">public beta</a> on TestFlight. A Supporter purchase inside the beta isn&rsquo;t charged, and it doesn&rsquo;t carry over to the App Store version.
+          </p>
+        </div>
+
         <div class="section">
           <h2>Gitea vs Forgejo</h2>
           <p>
@@ -367,7 +552,7 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
 
       <!-- API COMPATIBILITY -->
       <article class="docs-page" id="api-compatibility" data-page="api-compatibility">
-        <h1>API Compatibility</h1>
+        <h1>API coverage</h1>
         <p class="page-intro">
           GitBoba is a work in progress. This section tracks which parts of the Gitea and Forgejo APIs are currently supported in the app, which have partial coverage, and which are on the roadmap for upcoming releases.
         </p>

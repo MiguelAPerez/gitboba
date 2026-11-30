@@ -353,3 +353,28 @@
   .docs-grid { grid-template-columns: 1fr; }
   .route-table td:first-child { white-space: normal; }
 }
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.docs-page .section p + p,
+.docs-page .section ul + p,
+.docs-page .section p + .callout,
+.docs-page .section ul + .callout { margin-top: 0.75rem; }
+
+.docs-nav-group {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.25rem 0 0.35rem;
+}
+.docs-nav-group:first-child { margin-top: 0; }

@@ -271,7 +271,7 @@
     }
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -658,7 +658,6 @@
       .nav-menu-btn { display: flex; }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
       .showcase-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .feat:last-child { grid-column: span 2; }
       .privacy-inner { grid-template-columns: 1fr; gap: 3rem; }
       .privacy-sub { max-width: 100%; }
       .download-row { gap: 3rem; }
@@ -669,6 +668,5 @@
     }
     @media (max-width: 520px) {
       .features-grid { grid-template-columns: 1fr; }
-      .feat:last-child { grid-column: span 1; }
     }
   

@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-30",
+  "generated": "2026-11-29",
   "endpointCoverage": {
-    "giteaVersion": "28.1.0",
-    "used": 464,
+    "giteaVersion": "28.4.0",
+    "used": 531,
     "total": 537,
-    "percent": 86.4
+    "percent": 98.9
   },
   "groups": [
     {

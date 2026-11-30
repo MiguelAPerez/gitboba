@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/prose.css">
-  <link rel="stylesheet" href="/css/docs.css">
+  <link rel="stylesheet" href="/css/docs.css?v=20261129b">
 </head>
 <body>
 
@@ -34,13 +34,20 @@
   <div class="docs-shell">
 
     <aside class="docs-sidebar" id="docsSidebar">
-      <div class="docs-sidebar-label">Documentation</div>
       <nav class="docs-nav" aria-label="Documentation sections">
+        <div class="docs-nav-group">Get started</div>
         <a href="/docs/#overview" class="docs-nav-item">Overview</a>
-        <a href="/docs/getting-started/" class="docs-nav-item is-active">Getting Started</a>
-        <a href="/docs/#supporter" class="docs-nav-item">Supporter</a>
-        <a href="/docs/#deep-links" class="docs-nav-item">Deep Links</a>
-        <a href="/docs/#api-compatibility" class="docs-nav-item">API Compatibility</a>
+        <a href="/docs/getting-started/" class="docs-nav-item is-active">Getting started</a>
+        <div class="docs-nav-group">Use GitBoba</div>
+        <a href="/docs/#working-copies" class="docs-nav-item">Working copies</a>
+        <a href="/docs/#reading" class="docs-nav-item">Reading</a>
+        <a href="/docs/#markdown" class="docs-nav-item">Markdown support</a>
+        <a href="/docs/#appearance" class="docs-nav-item">Appearance &amp; settings</a>
+        <div class="docs-nav-group">Connect</div>
+        <a href="/docs/#deep-links" class="docs-nav-item">Deep links</a>
+        <a href="/docs/#api-compatibility" class="docs-nav-item">API coverage</a>
+        <div class="docs-nav-group">Support</div>
+        <a href="/docs/#supporter" class="docs-nav-item">Supporter &amp; beta</a>
       </nav>
     </aside>
 
@@ -52,7 +59,7 @@
       </button>
 
       <article class="docs-page is-active">
-        <h1>Getting Started</h1>
+        <h1>Getting started</h1>
         <p class="page-intro">
           Connect GitBoba to a Gitea or Forgejo server (including Codeberg), or start in <strong>Demo</strong> to explore sample repos, issues, pull requests, and Actions with no account. Real-server credentials stay on your device — nothing is sent to any third-party server.
         </p>
@@ -86,7 +93,7 @@
             <div class="docs-step-num">2</div>
             <div class="docs-step-body">
               <h3>Generate an API token</h3>
-              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong> (wording may vary slightly on Forgejo). Grant the scopes you need (typically <code>read:repository</code> at minimum).</p>
+              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong> (wording may vary slightly on Forgejo). Grant <code>read</code> access to what you want to browse. To commit and push from a working copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
             </div>
           </div>
           <div class="docs-step">
@@ -102,6 +109,28 @@
               <h3>Start browsing</h3>
               <p>Your repos, notifications, and activity appear on the Home tab. Use Explore to browse organizations, or search for repos across your instance.</p>
             </div>
+          </div>
+        </div>
+
+
+        <div class="section" id="sign-in-proxy" style="margin-top: 2.5rem;">
+          <h2>Servers behind a sign-in page</h2>
+          <p>If your server sits behind Authelia, Authentik, Cloudflare Access or oauth2-proxy, the API needs that sign-in too. In <strong>Add Account</strong>, enter the server URL first, then tap <strong>Server behind a sign-in page?</strong> to show the <strong>Sign-in Page</strong> section. It offers two ways in:</p>
+          <ul>
+            <li><strong>Sign In</strong> — tap <strong>Sign In to Proxy</strong> and sign in to the page in front of your server. The sheet closes by itself once you&rsquo;re through.</li>
+            <li><strong>Service Token</strong> (Cloudflare Access) — create a service token in Cloudflare Zero Trust, allow it on the application with a <em>Service Auth</em> policy, and enter its <strong>Client ID</strong> and <strong>Client Secret</strong>. This works however you sign in to Access.</li>
+          </ul>
+          <p>Then add your API token or password as usual and tap <strong>Connect</strong>. The sign-in or service token is kept in the Keychain with your token and is only ever sent to your server&rsquo;s own address.</p>
+          <p>When the sign-in expires, GitBoba asks you to sign in again. To change it later, open <strong>Settings → Accounts</strong>, tap the account, and use its <strong>Sign-in Page</strong> section: <strong>Sign In Again</strong>, <strong>Sign Out of Proxy</strong>, or <strong>Remove Service Token</strong>.</p>
+          <div class="callout">
+            <span class="callout-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </span>
+            <p><strong>Google sign-in:</strong> Google doesn&rsquo;t allow signing in inside apps. If your Access login goes through Google, use a service token instead.</p>
           </div>
         </div>
 

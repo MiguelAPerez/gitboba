@@ -40,7 +40,7 @@
     "image": "https://gitboba.app/images/screenshot-home.png",
     "downloadUrl": "https://gitboba.app/download/",
     "installUrl": "https://apps.apple.com/app/gitboba/id6767851416",
-    "softwareVersion": "1.24.0",
+    "softwareVersion": "1.27.0",
     "author": {
       "@type": "Person",
       "name": "Miguel A. Perez"
@@ -60,7 +60,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"></noscript>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/prose.css">
-  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/home.css?v=20261129">
 </head>
 <body>
 
@@ -114,7 +114,7 @@
     <div class="hero-content">
       <div class="pill">
         <span class="pill-dot"></span>
-        Gitea &amp; Forgejo · v1.24
+        Gitea &amp; Forgejo · v1.27
       </div>
 
       <h1>Gitea &amp; Forgejo iOS app<br>for <span class="accent">iPhone &amp; iPad.</span></h1>
@@ -160,22 +160,24 @@
   <!-- ── WHAT'S NEW ── -->
   <section id="whats-new" class="whats-new" aria-labelledby="whats-new-title">
     <div class="whats-new-inner">
-      <div class="eyebrow">What&rsquo;s new in 1.24</div>
-      <h2 id="whats-new-title" class="section-title">Working copies on your device, an iPad code browser, and native Mermaid</h2>
+      <div class="eyebrow">What&rsquo;s new in 1.27</div>
+      <h2 id="whats-new-title" class="section-title">Find and replace in working copies, side-by-side diffs, and Markdown as books and slides</h2>
       <ul class="whats-new-list">
-        <li><strong>Working copies</strong> — keep a repository on your iPhone or iPad, edit locally, sync and push, resolve conflicts, link a folder from Files, and commit with one tap to open a pull request.</li>
-        <li><strong>iPad</strong> — layouts built for iPad: resizable columns, a tabbed dock, and a code browser with tabs, Quick Open, landscape editing, and a file tree beside the file you have open.</li>
-        <li><strong>Markdown</strong> — Mermaid diagrams in READMEs, issues, pull requests, and wiki pages render in the app, with tappable links, callouts, and faster loading on large documents.</li>
-        <li><strong>Account and server</strong> — SSH connections and keys, OAuth2 applications you manage, avatars for you, organizations, and repositories, and push mirror sync; organization teams, webhooks on one screen, and more admin tools when your account can reach them.</li>
-        <li><strong>Pull requests and stacks</strong> — a merge-train view with checks and reviews at a glance, merge the next pull request with a tap, and conversation layouts tuned for iPhone Duo and iPad.</li>
+        <li><strong>Working copies</strong> — Find in Files and Replace across a whole copy, with every match listed by file. Your changes show in the editor with change bars, a peek at each change and one-tap revert.</li>
+        <li><strong>Diffs</strong> — a side-by-side view, jump from change to change, and word-level highlights, in pull requests too.</li>
+        <li><strong>Reading</strong> — an outline, find in page and focus mode for Markdown, link peeks and footnote popovers, tick off task boxes, and documents reopen where you left off.</li>
+        <li><strong>Books &amp; slides</strong> — read a docs folder as a book, and present any Markdown file as slides, including on an external display.</li>
+        <li><strong>Notes</strong> — search every note in a working copy, and see which notes link to the one you&rsquo;re reading.</li>
+        <li><strong>Appearance</strong> — Nebula, GitBoba&rsquo;s own code theme, and match the whole app to your code theme and its accent.</li>
+        <li><strong>Sign-in proxies</strong> — connect to a server behind Authelia, Authentik, Cloudflare Access or oauth2-proxy, or use a Cloudflare Access service token. <a href="/docs/getting-started/#sign-in-proxy">How to set it up</a></li>
       </ul>
       <p class="whats-new-fixes-label">Fixes</p>
       <ul class="whats-new-list whats-new-list--fixes">
-        <li>Working copies: when push is rejected, choose pull, compare, or overwrite; undo on a conflict choice puts the conflict back.</li>
-        <li>Markdown: links to your own server stay in the app instead of opening Safari.</li>
-        <li>Files: line numbers stay aligned with the text while you edit a file.</li>
-        <li>Actions: runs still in progress, and runs with skipped steps, show every step&rsquo;s log again.</li>
-        <li>Languages: more of the app in Spanish, French, and Chinese.</li>
+        <li>Pull requests: the conversation no longer freezes when the keyboard opens.</li>
+        <li>Markdown: SVG badges, animated GIFs and relative images now show.</li>
+        <li>Labels &amp; milestones: organization labels appear in the label picker, and every label and milestone loads, however many there are.</li>
+        <li>Stacks: stacks from forks are told apart in the Stacks list.</li>
+        <li>Languages: clearer Spanish, French and Chinese translations.</li>
       </ul>
     </div>
   </section>
@@ -239,6 +241,40 @@
           </div>
           <div class="feat-name">Actions</div>
           <p class="feat-desc">Follow live Gitea and Forgejo Actions runs, stream job logs, and download artifacts — without a browser.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="feat-name">Working Copies</div>
+          <p class="feat-desc">Keep a repository on your device or in Files, edit it in a code browser, find and replace across it, then commit and push.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <div class="feat-name">Reading</div>
+          <p class="feat-desc">Markdown with an outline, find in page and focus mode. Read a docs folder as a book, or present a file as slides.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="5" height="18" rx="1"/>
+              <rect x="10" y="3" width="5" height="12" rx="1"/>
+              <rect x="17" y="3" width="4" height="8" rx="1"/>
+            </svg>
+          </div>
+          <div class="feat-name">Projects</div>
+          <p class="feat-desc">Kanban boards for repos, organizations and your own account on Gitea 28 and later: move cards and manage columns.</p>
         </div>
 
       </div>
