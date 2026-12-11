@@ -41,6 +41,8 @@ GitBoba collects no data. All credentials are stored locally in the system Keych
 
 Open an issue in the project tracker for bugs and feature requests. Markdown rendering problems (formatting, Mermaid, previews) have a [dedicated template](https://github.com/MiguelAPerez/gitboba/issues/new?template=markdown_rendering.yml); everything else starts from [New issue](https://github.com/MiguelAPerez/gitboba/issues/new/choose). We aim to assign reports within **72 hours** and use status labels (`investigating`, `in-progress`, `upcoming-release`, `v2`) so you can follow progress.
 
+We aim to release about every two weeks, when there's something to ship. [TestFlight betas](https://gitboba.app/beta/) come out in between.
+
 **[How we handle issues →](SUPPORT.md)**
 
 Questions or sensitive reports: [contact@miguelaperez.dev](mailto:contact@miguelaperez.dev)
