@@ -10,6 +10,12 @@ Thanks for taking the time to report a bug or suggest an improvement. This page 
 
 Labels reflect **status**, not a guaranteed release date. App Store review can delay when a fix reaches everyone; see the note at the top of [README](README.md).
 
+## Release cadence
+
+We aim to release about **every two weeks**, when there's something to ship: fixes, improvements or new features. If nothing is ready, we skip a cycle rather than ship an empty update. App Review can add a few days before a release reaches everyone.
+
+[TestFlight betas](https://gitboba.app/beta/) come out between releases, so a fix can be tried there before it reaches the App Store.
+
 ## Status labels
 
 | Label | Meaning |

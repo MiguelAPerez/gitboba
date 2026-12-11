@@ -1,7 +1,7 @@
 # GitBoba
 
-> [!IMPORTANT]
-> App Review is backed up this season, so store updates may not land as quickly as we'd like. We're preparing a public beta so anyone who's interested can try new builds, play with changes early, and help us improve GitBoba with real-world feedback.
+> [!NOTE]
+> The [public beta](https://gitboba.app/beta/) is open: try new builds on TestFlight before they reach the App Store, and help us improve GitBoba with real-world feedback. We aim to release about every two weeks, and App Review can add a few days before an update reaches everyone.
 
 A native Gitea and Forgejo client for iPhone and iPad.
 
@@ -40,6 +40,8 @@ GitBoba collects no data. All credentials are stored locally in the system Keych
 ## Support
 
 Open an issue in the project tracker for bugs and feature requests. Markdown rendering problems (formatting, Mermaid, previews) have a [dedicated template](https://github.com/MiguelAPerez/gitboba/issues/new?template=markdown_rendering.yml); everything else starts from [New issue](https://github.com/MiguelAPerez/gitboba/issues/new/choose). We aim to assign reports within **72 hours** and use status labels (`investigating`, `in-progress`, `upcoming-release`, `v2`) so you can follow progress.
+
+We aim to release about every two weeks, when there's something to ship. [TestFlight betas](https://gitboba.app/beta/) come out in between.
 
 **[How we handle issues →](SUPPORT.md)**
 
