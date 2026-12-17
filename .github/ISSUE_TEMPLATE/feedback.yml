@@ -1,0 +1,37 @@
+name: Feedback
+description: Tell us what you tried and what happened
+title: "[Feedback] "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A short note about what you tried and what happened is the most useful thing you can send.
+
+        Issues here are public. Leave out host names, user names, keys, and anything else you’d rather not share.
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Feature
+      options:
+        - Connections
+        - Agent
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What did you try, and what happened?
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: App and device
+      description: "Filled in by the app: version, build, iOS and model. Remove anything you'd rather not share."
+    validations:
+      required: false
