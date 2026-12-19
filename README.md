@@ -16,6 +16,10 @@ Browse and manage your self-hosted [Gitea](https://gitea.io) or [Forgejo](https:
 - **Explore** — browse organizations, teams, webhooks, and labels
 - **Repos** — repo detail, branches, commits, file tree, PRs, issues
 - **Actions** — live workflow runs, job logs, and artifact downloads
+- **Working Copies** — keep a repo on your device, edit it, then commit and push
+- **Agent** ([Preview](https://gitboba.app/preview/)) — chat about your repos using Ollama, Claude or an OpenAI-compatible server
+- **Connections** ([Preview](https://gitboba.app/preview/)) — a terminal and your folders on your own servers, over SSH
+- **Widgets** — contributions, notifications, pull requests, and workflow runs
 - **Demo** — explore the app without connecting a server (1.18+)
 
 ## Requirements
@@ -33,9 +37,9 @@ Two of the pieces built for GitBoba are public:
 
 ## Privacy
 
-GitBoba collects no data. All credentials are stored locally in the system Keychain. All network traffic goes directly to your own server.
+GitBoba collects no data. All credentials are stored locally in the system Keychain. Network traffic goes directly to your own servers, and to the AI provider you choose if you use the Agent.
 
-[Full Privacy Policy](privacy)
+[Full Privacy Policy](https://gitboba.app/privacy/)
 
 ## Support
 

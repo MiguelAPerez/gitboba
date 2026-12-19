@@ -42,8 +42,11 @@
         <a href="#working-copies" class="docs-nav-item" data-page="working-copies">Working copies</a>
         <a href="#reading" class="docs-nav-item" data-page="reading">Reading</a>
         <a href="#markdown" class="docs-nav-item" data-page="markdown">Markdown support</a>
+        <a href="#agent" class="docs-nav-item" data-page="agent">Agent</a>
+        <a href="#accounts" class="docs-nav-item" data-page="accounts">Accounts &amp; widgets</a>
         <a href="#appearance" class="docs-nav-item" data-page="appearance">Appearance &amp; settings</a>
         <div class="docs-nav-group">Connect</div>
+        <a href="#connections" class="docs-nav-item" data-page="connections">Connections</a>
         <a href="#deep-links" class="docs-nav-item" data-page="deep-links">Deep links</a>
         <div class="docs-nav-sub" id="deepLinksSub">
           <a href="#deep-links-url-scheme" data-sub="deep-links-url-scheme">URL scheme</a>
@@ -83,6 +86,9 @@
             <li><strong>Projects</strong> — kanban boards on Gitea 28 and later</li>
             <li><strong>Working Copies</strong> — edit a branch on your device, find and replace, commit and push</li>
             <li><strong>Reading</strong> — Markdown with an outline and find in page, docs folders as books, files as slides</li>
+            <li><strong>Agent</strong> — chat about your repos with a model you choose (<a href="/preview/">Preview</a>)</li>
+            <li><strong>Connections</strong> — a terminal and your folders on your own servers, over SSH (<a href="/preview/">Preview</a>)</li>
+            <li><strong>Widgets</strong> — contributions, notifications, pull requests and workflow runs</li>
             <li><strong>Demo</strong> — sample server on device, no account (1.18+)</li>
           </ul>
         </div>
@@ -98,7 +104,7 @@
 
         <div class="section">
           <h2>In this documentation</h2>
-          <p>Use the sidebar to navigate between sections. <strong>Getting started</strong> covers Gitea, Forgejo, Codeberg, and Demo setup. <strong>Working copies</strong>, <strong>Reading</strong>, <strong>Markdown support</strong> and <strong>Appearance &amp; settings</strong> walk through editing on your device, reading docs, and making the app your own. <strong>Deep links</strong> explains how to open GitBoba from links on the web, and <strong>API coverage</strong> tracks which Gitea/Forgejo API areas the app currently supports. <strong>Supporter &amp; beta</strong> covers the optional purchase and the TestFlight beta.</p>
+          <p>Use the sidebar to navigate between sections. <strong>Getting started</strong> covers Gitea, Forgejo, Codeberg, and Demo setup. <strong>Working copies</strong>, <strong>Reading</strong>, <strong>Markdown support</strong>, <strong>Agent</strong>, <strong>Accounts &amp; widgets</strong> and <strong>Appearance &amp; settings</strong> walk through editing on your device, reading docs, chatting about your repos, and making the app your own. <strong>Connections</strong> covers your own servers over SSH. <strong>Deep links</strong> explains how to open GitBoba from links on the web, and <strong>API coverage</strong> tracks which Gitea/Forgejo API areas the app currently supports. <strong>Supporter &amp; beta</strong> covers the optional purchase and the TestFlight beta.</p>
         </div>
       </article>
 
@@ -155,6 +161,32 @@
           <p>
             GitBoba collects no data. Read the full <a href="/privacy">Privacy Policy</a> for details on credential storage and network traffic.
           </p>
+        </div>
+      </article>
+
+      <!-- CONNECTIONS -->
+      <article class="docs-page" id="connections" data-page="connections">
+        <h1>Connections <span class="docs-optional-tag">Preview</span></h1>
+        <p class="page-intro">
+          Connections reach your own servers over SSH, to run commands, use a terminal, and edit the folders on them. The App Store version saves two for free. <a href="/preview/">What Preview means</a>.
+        </p>
+
+        <div class="section">
+          <h2>Add a connection</h2>
+          <p>Open <strong>Settings → SSH → SSH Connections</strong> and tap <strong>Add Connection</strong>. Enter the host, port and user, or paste <code>user@host:port</code> into <strong>Host</strong> to fill them in.</p>
+          <p>Sign in with a key or a password. GitBoba makes a new key on your device for each connection, in the Secure Enclave or as Ed25519, and its private half never leaves it. Copy the public key into <code>~/.ssh/authorized_keys</code> on the server.</p>
+          <p>The first time you connect, GitBoba shows the host key&rsquo;s fingerprint. Compare it with your server&rsquo;s before you tap <strong>Trust and Connect</strong>. If the key changes later, GitBoba refuses to connect until you forget the old one.</p>
+        </div>
+
+        <div class="section">
+          <h2>Use a host</h2>
+          <ul>
+            <li><strong>Run a Command</strong> — runs one command and shows what it prints. Recent commands stay on your device.</li>
+            <li><strong>Open Terminal</strong> — a full terminal, with a row of keys such as esc, ctrl, tab and the arrows above the keyboard.</li>
+            <li><strong>Open on This Host</strong> — pick a folder and edit its files in the code browser. Edits are saved on the host.</li>
+          </ul>
+          <p>To commit and push from a folder, use <strong>Adopt This Folder…</strong> to match it with a branch on your Gitea or Forgejo server, or <strong>Check Out Here…</strong> to download a branch into an empty one.</p>
+          <p class="docs-note">Nothing connects until you ask.</p>
         </div>
       </article>
 
@@ -368,7 +400,7 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
 
         <div class="section">
           <h2>Edit and review your changes</h2>
-          <p>Each copy has <strong>Files</strong> and <strong>Changes</strong>. Changed lines get a bar in the editor&rsquo;s gutter; tap one to peek at the change against the server&rsquo;s version, step through changes with ‹ ›, and <strong>Revert This Change</strong> with Undo afterwards. <strong>Changes</strong> lists every file you&rsquo;ve modified, added or deleted, and opens each one as a diff.</p>
+          <p>Each copy has <strong>Files</strong> and <strong>Changes</strong>; on iPad it opens full screen, with both beside the editor. Tap in the code to start editing right there. SVG files have a <strong>Preview</strong> and a <strong>Source</strong> view. Changed lines get a bar in the editor&rsquo;s gutter; tap one to peek at the change against the server&rsquo;s version, step through changes with ‹ ›, and <strong>Revert This Change</strong> with Undo afterwards. <strong>Changes</strong> lists every file you&rsquo;ve modified, added or deleted, and opens each one as a diff.</p>
         </div>
 
         <div class="section" id="find-in-files">
@@ -537,14 +569,13 @@ export default run;
         </div>
 
         <div class="section" id="markdown-mdx">
-          <h2>MDX imports and comments</h2>
-          <p><code>import Tabs from '@theme/Tabs';</code> and other <code>import</code> and <code>export</code> lines, and <code>{/* comments */}</code>, are left out of the page.</p>
+          <h2>MDX files</h2>
+          <p><code>.mdx</code> files open as rendered pages, and Read as Book includes them. <code>import Tabs from '@theme/Tabs';</code> and other <code>import</code> and <code>export</code> lines, and <code>{/* comments */}</code>, are left out of the page.</p>
         </div>
 
         <div class="section" id="markdown-not-supported">
           <h2>Not supported yet</h2>
           <ul>
-            <li><strong><code>.mdx</code> files</strong> — they open as code rather than as a rendered page, and Read as Book skips them. Everything above renders in <code>.md</code> files.</li>
             <li><strong>Site images</strong> — paths like <code>/img/logo.png</code> point into the site&rsquo;s <code>static</code> folder, which GitBoba doesn&rsquo;t know about.</li>
             <li><strong><code>&lt;DocCardList /&gt;</code></strong> and other React components.</li>
             <li><strong>Live code editors</strong> — <code>```jsx live</code> shows as plain code.</li>
@@ -552,6 +583,76 @@ export default run;
             <li><strong><code>authors.yml</code></strong> — authors show as written in the page.</li>
           </ul>
           <p>Something drawing wrong? Use the <a href="https://github.com/MiguelAPerez/gitboba/issues/new?template=markdown_rendering.yml">Markdown rendering</a> issue template. To read a project&rsquo;s <code>docs</code> folder front to back, point <a href="#reading">Read as Book</a> at it.</p>
+        </div>
+      </article>
+
+      <!-- AGENT -->
+      <article class="docs-page" id="agent" data-page="agent">
+        <h1>Agent <span class="docs-optional-tag">Preview</span></h1>
+        <p class="page-intro">
+          The Agent is a chat that answers questions about your repositories, issues, pull requests and Actions runs, and can make small changes for you. It has no model of its own: you connect one you choose. <a href="/preview/">What Preview means</a>.
+        </p>
+
+        <div class="section">
+          <h2>Connect a model</h2>
+          <p>Open <strong>Settings → Agent → Add Model Server</strong> and pick one:</p>
+          <ul>
+            <li><strong>Ollama</strong> — the address of the computer running it. Ollama listens on port 11434; on another computer, start it with <code>OLLAMA_HOST=0.0.0.0</code> so your device can reach it.</li>
+            <li><strong>Claude</strong> — your own API key from the Anthropic Console. A Claude app subscription doesn&rsquo;t cover API use.</li>
+            <li><strong>OpenAI-Compatible Server</strong> — such as LM Studio, llama.cpp, LiteLLM or vLLM.</li>
+          </ul>
+          <p>The model has to be able to call tools. The ones that can&rsquo;t stay off in the list.</p>
+          <p class="docs-note">To look around first, open a chat in <strong>Demo</strong>. It replies with a sample answer and sends nothing.</p>
+        </div>
+
+        <div class="section">
+          <h2>Start a chat</h2>
+          <p>Tap <strong>New Chat</strong> on Home&rsquo;s <strong>Agent</strong> card. Chats are saved on your device and left out of backups. You can keep five for free; delete one to make room.</p>
+        </div>
+
+        <div class="section">
+          <h2>What it can read</h2>
+          <p><strong>Read Limits</strong>, on each model setup, decide what a chat may look up: the repository it was opened from, ones you pick, or everything you can see, and which kinds of data. With a provider outside your network, private repositories stay off until you turn on <strong>Include Private Repos</strong>.</p>
+          <p>Before the first message goes to a hosted provider, GitBoba shows what will be sent and where, and waits for you to allow it. <strong>Stop Sharing</strong> in <strong>Settings → Agent</strong> takes that back. Your Gitea or Forgejo token is never sent to a model provider. More in the <a href="/privacy/#agent">privacy policy</a>.</p>
+        </div>
+
+        <div class="section">
+          <h2>What it can change</h2>
+          <p><strong>Settings → Agent → Tools</strong> sets each tool to <strong>Off</strong>, <strong>Ask</strong> or <strong>Auto</strong>. With <strong>Ask</strong>, a card shows the change and nothing is sent until you tap <strong>Approve</strong>. To begin with, labels, assignees and milestones are on Auto, each with Undo, and every other change asks first.</p>
+        </div>
+      </article>
+
+      <!-- ACCOUNTS & WIDGETS -->
+      <article class="docs-page" id="accounts" data-page="accounts">
+        <h1>Accounts &amp; widgets</h1>
+        <p class="page-intro">
+          Add every Gitea and Forgejo server you use, tell them apart at a glance, and keep an eye on them from your Home Screen.
+        </p>
+
+        <div class="section">
+          <h2>Color and theme</h2>
+          <p>In <strong>Settings → Accounts</strong>, tap an account, then <strong>Colour &amp; Theme</strong>. The color shows beside the account on Home and in the account switcher. <strong>Use as App Accent</strong> tints the whole app with it while that account is active, and <strong>Theme</strong> gives the account its own code theme.</p>
+        </div>
+
+        <div class="section">
+          <h2>Switch accounts</h2>
+          <p>With two or more accounts, tap the account at the top of Home to see each one with its unread count, and tap another to switch. You can also use the <strong>Switch Account</strong> action in Shortcuts, or add the <strong>Open Account</strong> control to Control Center.</p>
+        </div>
+
+        <div class="section">
+          <h2>Repositories on Home</h2>
+          <p>Home shows your most recently updated repositories. <strong>Repositories on Home</strong>, in <strong>Customize Dashboard</strong>, picks where they come from: you, each of your organizations, repositories shared with you, and public ones on the server. It&rsquo;s saved for each account.</p>
+        </div>
+
+        <div class="section">
+          <h2>Widgets</h2>
+          <ul>
+            <li><strong>Pulse</strong> — your contribution heatmap, for one account or all of them.</li>
+            <li><strong>Notifications</strong> — unread notifications.</li>
+            <li><strong>Pull Requests</strong> — your open pull requests and their CI status.</li>
+            <li><strong>Workflow Runs</strong> — recent Actions runs for a repository.</li>
+          </ul>
+          <p>Touch and hold a widget and choose <strong>Edit Widget</strong> to set its <strong>Account</strong>. Pulse, Notifications and Pull Requests can also show <strong>All Accounts</strong>.</p>
         </div>
       </article>
 
