@@ -40,7 +40,7 @@
     "image": "https://gitboba.app/images/screenshot-home.png",
     "downloadUrl": "https://gitboba.app/download/",
     "installUrl": "https://apps.apple.com/app/gitboba/id6767851416",
-    "softwareVersion": "1.27.0",
+    "softwareVersion": "1.28.0",
     "author": {
       "@type": "Person",
       "name": "Miguel A. Perez"
@@ -60,7 +60,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"></noscript>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/prose.css">
-  <link rel="stylesheet" href="/css/home.css?v=20261129">
+  <link rel="stylesheet" href="/css/home.css?v=20261218">
 </head>
 <body>
 
@@ -114,7 +114,7 @@
     <div class="hero-content">
       <div class="pill">
         <span class="pill-dot"></span>
-        Gitea &amp; Forgejo · v1.27
+        Gitea &amp; Forgejo · v1.28
       </div>
 
       <h1>Gitea &amp; Forgejo iOS app<br>for <span class="accent">iPhone &amp; iPad.</span></h1>
@@ -160,24 +160,25 @@
   <!-- ── WHAT'S NEW ── -->
   <section id="whats-new" class="whats-new" aria-labelledby="whats-new-title">
     <div class="whats-new-inner">
-      <div class="eyebrow">What&rsquo;s new in 1.27</div>
-      <h2 id="whats-new-title" class="section-title">Find and replace in working copies, side-by-side diffs, and Markdown as books and slides</h2>
+      <div class="eyebrow">What&rsquo;s new in 1.28</div>
+      <h2 id="whats-new-title" class="section-title">Chat about your repositories, work on your own servers, and tell your accounts apart</h2>
       <ul class="whats-new-list">
-        <li><strong>Working copies</strong> — Find in Files and Replace across a whole copy, with every match listed by file. Your changes show in the editor with change bars, a peek at each change and one-tap revert.</li>
-        <li><strong>Diffs</strong> — a side-by-side view, jump from change to change, and word-level highlights, in pull requests too.</li>
-        <li><strong>Reading</strong> — an outline, find in page and focus mode for Markdown, link peeks and footnote popovers, tick off task boxes, and documents reopen where you left off.</li>
-        <li><strong>Books &amp; slides</strong> — read a docs folder as a book, and present any Markdown file as slides, including on an external display.</li>
-        <li><strong>Notes</strong> — search every note in a working copy, and see which notes link to the one you&rsquo;re reading.</li>
-        <li><strong>Appearance</strong> — Nebula, GitBoba&rsquo;s own code theme, and match the whole app to your code theme and its accent.</li>
-        <li><strong>Sign-in proxies</strong> — connect to a server behind Authelia, Authentik, Cloudflare Access or oauth2-proxy, or use a Cloudflare Access service token. <a href="/docs/getting-started/#sign-in-proxy">How to set it up</a></li>
+        <li><strong>Agent</strong> (<a href="/preview/">Preview</a>) — chat about your repositories, issues and pull requests, find out why an Actions run failed, and move cards on project boards (Gitea 28 or later), using your own model provider. <a href="/docs/#agent">How it works</a></li>
+        <li><strong>Connections</strong> (<a href="/preview/">Preview</a>) — save up to two SSH hosts to run commands, use a terminal, and edit, commit and push the folders on them. <a href="/docs/#connections">How to set one up</a></li>
+        <li><strong>Accounts</strong> — give each account its own color and theme, see its unread count, and switch accounts from Home, the Home Screen, Shortcuts or Control Center.</li>
+        <li><strong>Widgets</strong> — a new Pulse widget for your contributions, an account setting on every widget, and All Accounts for Pulse, Notifications and Pull Requests.</li>
+        <li><strong>Repositories</strong> — Home and See All now include repositories you&rsquo;re a member of and public ones on your server, and you choose where Home&rsquo;s come from. A new Starred section shows the ones you&rsquo;ve starred.</li>
+        <li><strong>Files</strong> — tap in the code to start editing right there, and preview SVG and MDX files.</li>
+        <li><strong>iPad</strong> — a working copy opens full screen, with its files, changes and editor in one place.</li>
       </ul>
       <p class="whats-new-fixes-label">Fixes</p>
       <ul class="whats-new-list whats-new-list--fixes">
-        <li>Pull requests: the conversation no longer freezes when the keyboard opens.</li>
-        <li>Markdown: SVG badges, animated GIFs and relative images now show.</li>
-        <li>Labels &amp; milestones: organization labels appear in the label picker, and every label and milestone loads, however many there are.</li>
-        <li>Stacks: stacks from forks are told apart in the Stacks list.</li>
-        <li>Languages: clearer Spanish, French and Chinese translations.</li>
+        <li>Demo: shaking your device no longer switches to the demo unless you turn it on in Settings, under Accounts.</li>
+        <li>Home: your most recently updated repositories show first, instead of the first ones alphabetically.</li>
+        <li>Notifications: the list loads every unread notification, so it matches the badge.</li>
+        <li>Files: large files open quickly and stay responsive as you type.</li>
+        <li>Issues and pull requests: going back from a link returns you to the conversation, changes or commits you were reading.</li>
+        <li>iPad: a list&rsquo;s search and buttons stay with the list instead of crowding the item you have open.</li>
       </ul>
     </div>
   </section>
@@ -277,6 +278,53 @@
           <p class="feat-desc">Kanban boards for repos, organizations and your own account on Gitea 28 and later: move cards and manage columns.</p>
         </div>
 
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="feat-name">Agent</div>
+          <p class="feat-desc">Ask about your repos with Ollama, Claude or an OpenAI-compatible server. You choose what it may read, and it checks with you before it comments or edits. In <a href="/preview/">Preview</a>.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </div>
+          <div class="feat-name">Connections</div>
+          <p class="feat-desc">A terminal, commands and your folders on your own servers, over SSH. In <a href="/preview/">Preview</a>.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="feat-name">Accounts</div>
+          <p class="feat-desc">Add every server you use, give each account a color and theme, and switch from Home, Shortcuts or Control Center.</p>
+        </div>
+
+        <div class="feat">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+          <div class="feat-name">Widgets</div>
+          <p class="feat-desc">Contributions, notifications, pull requests and workflow runs on your Home Screen, for the account you pick.</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -331,17 +379,17 @@
         <div class="eyebrow">Privacy</div>
         <h2 class="privacy-headline">Zero data collected.<br><em>Ever.</em></h2>
         <p class="privacy-sub">
-          GitBoba is a client — nothing more. It connects your device directly to your server, with no middlemen and no telemetry.
+          GitBoba is a client — nothing more. It connects your device directly to your servers, with no middlemen and no telemetry.
         </p>
       </div>
       <div class="privacy-right">
         <div class="privacy-item">
           <h3>Keychain-secured credentials</h3>
-          <p>Your server URL and API token live exclusively in the iOS Keychain — hardware-backed, sandboxed, and never transmitted anywhere.</p>
+          <p>Your API token lives in the iOS Keychain — hardware-backed, sandboxed, and only ever sent to your own server.</p>
         </div>
         <div class="privacy-item">
           <h3>Direct connection only</h3>
-          <p>Every network request goes straight from your device to your Gitea or Forgejo instance. No proxy, no relay, no developer-operated servers in between.</p>
+          <p>Requests go straight from your device to your Gitea or Forgejo instance, and to the SSH hosts, model provider or MCP servers you add, if you use them. No relay and no developer-operated servers in between.</p>
         </div>
         <div class="privacy-item">
           <h3>No analytics or tracking</h3>
