@@ -108,62 +108,6 @@
         </div>
       </article>
 
-      <!-- GETTING STARTED -->
-      <article class="docs-page" id="getting-started" data-page="getting-started">
-        <h1>Getting started</h1>
-        <p class="page-intro">
-          Connect GitBoba to Gitea or Forgejo in a few steps, open a folder, or use Demo mode with no server. All credentials stay on your device — nothing is sent to any third-party server. See also the dedicated <a href="/docs/getting-started/">Getting Started</a> page.
-        </p>
-
-        <div class="docs-steps">
-          <div class="docs-step">
-            <div class="docs-step-num">1</div>
-            <div class="docs-step-body">
-              <h3>Install GitBoba</h3>
-              <p>Download the app from the <a href="/download/">App Store</a>. GitBoba is free to download and use with your server; see <a href="/docs/#supporter">Supporter</a> for the optional purchase.</p>
-              <figure class="docs-figure">
-                <img src="/images/screenshot-home-docs.png" width="390" height="844" loading="lazy" decoding="async" alt="GitBoba home screen — repos, pull requests, and issues on iPhone">
-                <figcaption>Home feed after you connect your server.</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="docs-step">
-            <div class="docs-step-num">2</div>
-            <div class="docs-step-body">
-              <h3>Generate an API token</h3>
-              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong>. Grant <code>read</code> access to what you want to browse. To commit and push from a copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
-            </div>
-          </div>
-          <div class="docs-step">
-            <div class="docs-step-num">3</div>
-            <div class="docs-step-body">
-              <h3>Add your server</h3>
-              <p>On the first screen, tap <strong>Add a Git Server</strong>. Later, it&rsquo;s <strong>Settings → Accounts → Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code>) and paste the API token. Subpath installations like <code>https://git.example.com/gitea</code> are supported. Behind Authelia, Authentik, Cloudflare Access or oauth2-proxy? See <a href="/docs/getting-started/#sign-in-proxy">Servers behind a sign-in page</a>.</p>
-            </div>
-          </div>
-          <div class="docs-step">
-            <div class="docs-step-num">4</div>
-            <div class="docs-step-body">
-              <h3>Start browsing</h3>
-              <p>Your repos, notifications, and activity appear on the Home tab. Use Explore to browse organizations, or search for repos across your instance.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="callout" style="margin-top: 2.5rem;">
-          <span class="callout-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-              <line x1="12" y1="9" x2="12" y2="13"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
-          </span>
-          <p>
-            GitBoba collects no data. Read the full <a href="/privacy">Privacy Policy</a> for details on credential storage and network traffic.
-          </p>
-        </div>
-      </article>
-
       <!-- CONNECTIONS -->
       <article class="docs-page" id="connections" data-page="connections">
         <h1>Connections <span class="docs-optional-tag">Preview</span></h1>
@@ -906,6 +850,13 @@ export default run;
         }
       }
 
+      // Getting started has a page of its own; old #getting-started links go there.
+      function leftForGettingStarted() {
+        if (location.hash !== '#getting-started') return false;
+        location.replace('/docs/getting-started/');
+        return true;
+      }
+
       function parseHash() {
         var hash = location.hash.slice(1) || 'overview';
         if (hash.indexOf('deep-links') === 0) {
@@ -956,11 +907,13 @@ export default run;
       });
 
       window.addEventListener('hashchange', function() {
+        if (leftForGettingStarted()) return;
         var parsed = parseHash();
         showPage(parsed.page, parsed.sub);
         setActiveSub(parsed.sub);
       });
 
+      if (leftForGettingStarted()) return;
       var initial = parseHash();
       showPage(initial.page, initial.sub);
       setActiveSub(initial.sub);
