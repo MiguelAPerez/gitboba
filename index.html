@@ -40,7 +40,7 @@
     "image": "https://gitboba.app/images/screenshot-home.png",
     "downloadUrl": "https://gitboba.app/download/",
     "installUrl": "https://apps.apple.com/app/gitboba/id6767851416",
-    "softwareVersion": "1.28.0",
+    "softwareVersion": "1.29.1",
     "author": {
       "@type": "Person",
       "name": "Miguel A. Perez"
@@ -114,7 +114,7 @@
     <div class="hero-content">
       <div class="pill">
         <span class="pill-dot"></span>
-        Gitea &amp; Forgejo · v1.28
+        Gitea &amp; Forgejo · v1.29
       </div>
 
       <h1>Gitea &amp; Forgejo iOS app<br>for <span class="accent">iPhone &amp; iPad.</span></h1>
@@ -128,7 +128,7 @@
           <img src="images/download-on-the-app-store-en-us-black/black.svg" alt="Download on the App Store" width="150" height="50">
         </a>
         <p class="hero-reqs">
-          Requires <strong>iOS 26+</strong>. Use a <strong>Gitea or Forgejo</strong> server, or try <strong>Demo</strong> with no account.
+          Requires <strong>iOS 26+</strong>. Use a <strong>Gitea or Forgejo</strong> server, open a folder, or try the <strong>Demo</strong>. No account needed to start.
           <a href="/docs/getting-started/">Setup guide</a>
         </p>
       </div>
@@ -160,25 +160,26 @@
   <!-- ── WHAT'S NEW ── -->
   <section id="whats-new" class="whats-new" aria-labelledby="whats-new-title">
     <div class="whats-new-inner">
-      <div class="eyebrow">What&rsquo;s new in 1.28</div>
-      <h2 id="whats-new-title" class="section-title">Chat about your repositories, work on your own servers, and tell your accounts apart</h2>
+      <div class="eyebrow">What&rsquo;s new in 1.29</div>
+      <h2 id="whats-new-title" class="section-title">Clone with real Git, start without an account, and let the Agent work on your files</h2>
       <ul class="whats-new-list">
-        <li><strong>Agent</strong> (<a href="/preview/">Preview</a>) — chat about your repositories, issues and pull requests, find out why an Actions run failed, and move cards on project boards (Gitea 28 or later), using your own model provider. <a href="/docs/#agent">How it works</a></li>
-        <li><strong>Connections</strong> (<a href="/preview/">Preview</a>) — save up to two SSH hosts to run commands, use a terminal, and edit, commit and push the folders on them. <a href="/docs/#connections">How to set one up</a></li>
-        <li><strong>Accounts</strong> — give each account its own color and theme, see its unread count, and switch accounts from Home, the Home Screen, Shortcuts or Control Center.</li>
-        <li><strong>Widgets</strong> — a new Pulse widget for your contributions, an account setting on every widget, and All Accounts for Pulse, Notifications and Pull Requests.</li>
-        <li><strong>Repositories</strong> — Home and See All now include repositories you&rsquo;re a member of and public ones on your server, and you choose where Home&rsquo;s come from. A new Starred section shows the ones you&rsquo;ve starred.</li>
-        <li><strong>Files</strong> — tap in the code to start editing right there, and preview SVG and MDX files.</li>
-        <li><strong>iPad</strong> — a working copy opens full screen, with its files, changes and editor in one place.</li>
+        <li><strong>Git</strong> — clone a repository from a Gitea, Forgejo or plain Git server over HTTPS or SSH, with its history. Commit offline, switch branches, then pull and push. A copy you already have can switch to Git too. <a href="/docs/#git-copies">How Git copies work</a></li>
+        <li><strong>No account needed</strong> — open a folder, connect to a host or chat with the Agent before you add a Git server, or without ever adding one.</li>
+        <li><strong>Agent</strong> (<a href="/preview/">Preview</a>) — attach a copy or folder to a chat, and it can read, search and edit the files in it. It asks before each change unless you choose Auto, and you can undo its edits. You can also speak your message. <a href="/docs/#agent-files">Working on files</a></li>
+        <li><strong>Connections</strong> (<a href="/preview/">Preview</a>) — see changes, commit and push in a host&rsquo;s own Git repositories, sign in with a YubiKey or an SSH key you already have, and let GitBoba add your key to the host. <a href="/docs/#connections">How to set one up</a></li>
+        <li><strong>Coding agents</strong> (<a href="/preview/">Preview</a>) — on iPad and the unfolded iPhone Duo, chat with Claude Code, OpenCode and others on your own server, beside your files. <a href="/docs/#coding-agents">How it works</a></li>
+        <li><strong>Terminal</strong> — programs such as vim and htop can use your mouse or trackpad, and VoiceOver reads the output.</li>
+        <li><strong>Pull requests</strong> — a new pull request starts from the repository&rsquo;s template, and you choose whether merging deletes the branch.</li>
+        <li><strong>Links</strong> — web links open over GitBoba, so you keep your place, or in your browser if you prefer.</li>
       </ul>
       <p class="whats-new-fixes-label">Fixes</p>
       <ul class="whats-new-list whats-new-list--fixes">
-        <li>Demo: shaking your device no longer switches to the demo unless you turn it on in Settings, under Accounts.</li>
-        <li>Home: your most recently updated repositories show first, instead of the first ones alphabetically.</li>
-        <li>Notifications: the list loads every unread notification, so it matches the badge.</li>
-        <li>Files: large files open quickly and stay responsive as you type.</li>
-        <li>Issues and pull requests: going back from a link returns you to the conversation, changes or commits you were reading.</li>
-        <li>iPad: a list&rsquo;s search and buttons stay with the list instead of crowding the item you have open.</li>
+        <li>Home: opens right away instead of waiting for your server, and Pulse shows the whole year, December included.</li>
+        <li>Files: unsaved edits are still there after iOS closes the app, and Return and paste keep a file&rsquo;s line endings.</li>
+        <li>Connections: saving a file on a host keeps its permissions.</li>
+        <li>Terminal: the whole row of keys fits above the keyboard on iPhone.</li>
+        <li>Accessibility: names, statuses and messages are no longer cut off at the largest text sizes.</li>
+        <li>Languages: better and more complete Spanish, French and Chinese.</li>
       </ul>
     </div>
   </section>
@@ -251,8 +252,8 @@
               <polyline points="8 6 2 12 8 18"/>
             </svg>
           </div>
-          <div class="feat-name">Working Copies</div>
-          <p class="feat-desc">Keep a repository on your device or in Files, edit it in a code browser, find and replace across it, then commit and push.</p>
+          <div class="feat-name">Files &amp; Git</div>
+          <p class="feat-desc">Clone a repository or open a folder, edit it in a code browser, find and replace across it, then commit and push.</p>
         </div>
 
         <div class="feat">
@@ -285,7 +286,7 @@
             </svg>
           </div>
           <div class="feat-name">Agent</div>
-          <p class="feat-desc">Ask about your repos with Ollama, Claude or an OpenAI-compatible server. You choose what it may read, and it checks with you before it comments or edits. In <a href="/preview/">Preview</a>.</p>
+          <p class="feat-desc">Ask about your repos with Ollama, Claude or an OpenAI-compatible server. Attach a folder and it can edit your code too. You choose what it may read, and it checks with you before it comments or edits. In <a href="/preview/">Preview</a>.</p>
         </div>
 
         <div class="feat">
@@ -296,7 +297,7 @@
             </svg>
           </div>
           <div class="feat-name">Connections</div>
-          <p class="feat-desc">A terminal, commands and your folders on your own servers, over SSH. In <a href="/preview/">Preview</a>.</p>
+          <p class="feat-desc">A terminal, commands and your folders on your own servers, over SSH, with the Git and coding agents already on them. In <a href="/preview/">Preview</a>.</p>
         </div>
 
         <div class="feat">
@@ -389,7 +390,7 @@
         </div>
         <div class="privacy-item">
           <h3>Direct connection only</h3>
-          <p>Requests go straight from your device to your Gitea or Forgejo instance, and to the SSH hosts, model provider or MCP servers you add, if you use them. No relay and no developer-operated servers in between.</p>
+          <p>Requests go straight from your device to your Gitea or Forgejo instance, and to the other Git servers, SSH hosts, model provider or MCP servers you add, if you use them. No relay and no developer-operated servers in between.</p>
         </div>
         <div class="privacy-item">
           <h3>No analytics or tracking</h3>

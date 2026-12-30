@@ -38,7 +38,7 @@
 
     <div class="eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 18, 2026</p>
+    <p class="updated">Last updated: December 27, 2026</p>
 
     <p class="intro">
       GitBoba is a client app for self-hosted Gitea and Forgejo servers (and Demo mode on your device). It does not collect, transmit, or store any personal data on any server operated by the developer — ever.
@@ -46,14 +46,14 @@
 
     <div class="section">
       <h2>What we collect</h2>
-      <p>Nothing. GitBoba has no backend, no database, and no analytics pipeline. There is nowhere for your data to go except your own Gitea or Forgejo server when you use a real account, and, only if you turn on the optional <a href="#agent">Agent</a> with a model provider you choose, that provider. If you add SSH connections or MCP servers of your own, GitBoba connects to those too.</p>
+      <p>Nothing. GitBoba has no backend, no database, and no analytics pipeline. There is nowhere for your data to go except your own Gitea or Forgejo server when you use a real account, and, only if you turn on the optional <a href="#agent">Agent</a> with a model provider you choose, that provider. If you clone from another Git server, or add SSH connections or MCP servers of your own, GitBoba connects to those too.</p>
     </div>
 
     <div class="section">
       <h2>Your data stays on your device and your server</h2>
       <ul>
-        <li><strong>Credentials</strong> — your server URL and API token are stored exclusively in the iOS/iPadOS Keychain on your device, using hardware-backed encryption. So are the other credentials you add: the sign-in or service token for a page in front of your server, the keys and passwords for <a href="#connections">SSH connections</a>, and the API keys, tokens and sign-ins for the <a href="#agent">Agent</a>'s model providers and MCP servers.</li>
-        <li><strong>All network requests</strong> go directly from your device to your own Gitea or Forgejo server, and, only if you use the optional <a href="#agent">Agent</a>, to the model provider you choose. If you add <a href="#connections">SSH connections</a> or MCP servers, it connects directly to those as well. Demo mode uses local sample data only. No data passes through any developer-operated server.</li>
+        <li><strong>Credentials</strong> — your server URL and API token are stored exclusively in the iOS/iPadOS Keychain on your device, using hardware-backed encryption. So are the other credentials you add: the sign-in or service token for a page in front of your server, the sign-ins and keys for other <a href="#git">Git servers</a>, the keys and passwords for <a href="#connections">SSH connections</a>, and the API keys, tokens and sign-ins for the <a href="#agent">Agent</a>'s model providers and MCP servers.</li>
+        <li><strong>All network requests</strong> go directly from your device to your own Gitea or Forgejo server, and, only if you use the optional <a href="#agent">Agent</a>, to the model provider you choose. If you clone from another <a href="#git">Git server</a>, or add <a href="#connections">SSH connections</a> or MCP servers, it connects directly to those as well. Demo mode uses local sample data only. No data passes through any developer-operated server.</li>
         <li><strong>No analytics, crash reporting, or tracking</strong> of any kind is included in the app.</li>
         <li><strong>Logs</strong> — Settings → Logs can keep a log of what the app did, and optionally write it to a file. It stays on your device, is never backed up, and leaves only if you share it yourself. Passwords, tokens and keys are removed from every line.</li>
       </ul>
@@ -62,14 +62,22 @@
     <div class="section" id="agent">
       <h2>Agent and third-party AI</h2>
       <p>GitBoba's optional Agent answers questions using a model server you choose. If you choose your own server on your network (such as Ollama), nothing leaves your network.</p>
-      <p>If you choose a hosted model, such as Anthropic's Claude with your own API key, or any server at a public address, GitBoba asks for your permission before the first message is sent. From then on, your messages and what the agent looks up for them (issue and pull request text, comments, file contents and images, within the read limits you set) are sent directly from your device to that provider, under its own terms and privacy policy.</p>
+      <p>If you choose a hosted model, such as Anthropic's Claude with your own API key, or any server at a public address, GitBoba asks for your permission before the first message is sent. From then on, your messages and what the agent looks up for them (issue and pull request text, comments, file contents and images, within the read limits you set, and files in a folder you attach to the chat) are sent directly from your device to that provider, under its own terms and privacy policy.</p>
       <p>GitBoba runs no server, receives none of this content, and never sends your Gitea or Forgejo token to a model provider. Your API key is stored in the Keychain and sent only to that provider. You can stop sharing with a provider at any time in Settings → Agent.</p>
       <p>If you add MCP servers for the Agent to use, its requests to them go directly from your device to the servers you added.</p>
+      <p>If you speak a message, GitBoba uses the microphone only while you dictate. Your speech is turned into text on your device, and the audio isn't kept.</p>
+    </div>
+
+    <div class="section" id="git">
+      <h2>Git servers</h2>
+      <p>When you clone, pull or push with Git, GitBoba connects directly from your device to the server in the repository's address. A sign-in you enter for it is kept in the Keychain and sent only to that server. Your commits carry the name and email you set, as with any Git app.</p>
     </div>
 
     <div class="section" id="connections">
       <h2>SSH connections</h2>
-      <p>Connections are optional and go directly from your device to the hosts you add. GitBoba makes a key for each connection on your device. The key, or the password if you use one, is kept in the Keychain on that device only and is never synced. The commands you ran recently are kept on your device.</p>
+      <p>Connections are optional and go directly from your device to the hosts you add. GitBoba makes a key on your device, or keeps its own copy of a key file you choose. The key, or the password if you use one, is kept in the Keychain on that device only and is never synced. If you let GitBoba add your key to a host, the password you enter for that is used once and not saved. The commands you ran recently are kept on your device.</p>
+      <p>If you sign in with a security key, its private key stays on it and GitBoba never saves its PIN. For a YubiKey, GitBoba keeps the serial number on your device, to ask for the right one next time.</p>
+      <p>If you chat with a coding agent on a host, your messages go to that host over SSH. The agent there uses its own account and sends what it needs to its own model provider, under that provider's terms. GitBoba never asks for the agent's keys.</p>
     </div>
 
     <div class="section" id="in-app-purchase">
