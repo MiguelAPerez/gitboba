@@ -39,7 +39,7 @@
         <a href="/docs/#overview" class="docs-nav-item">Overview</a>
         <a href="/docs/getting-started/" class="docs-nav-item is-active">Getting started</a>
         <div class="docs-nav-group">Use GitBoba</div>
-        <a href="/docs/#working-copies" class="docs-nav-item">Working copies</a>
+        <a href="/docs/#working-copies" class="docs-nav-item">Files &amp; Git</a>
         <a href="/docs/#reading" class="docs-nav-item">Reading</a>
         <a href="/docs/#markdown" class="docs-nav-item">Markdown support</a>
         <a href="/docs/#agent" class="docs-nav-item">Agent</a>
@@ -64,7 +64,7 @@
       <article class="docs-page is-active">
         <h1>Getting started</h1>
         <p class="page-intro">
-          Connect GitBoba to a Gitea or Forgejo server (including Codeberg), or start in <strong>Demo</strong> to explore sample repos, issues, pull requests, and Actions with no account. Real-server credentials stay on your device — nothing is sent to any third-party server.
+          Connect GitBoba to a Gitea or Forgejo server (including Codeberg), or start in the <strong>Demo</strong> to explore sample repos, issues, pull requests, and Actions with no account. Real-server credentials stay on your device — nothing is sent to any third-party server.
         </p>
 
         <div class="callout" style="margin-bottom: 2rem;">
@@ -76,7 +76,7 @@
             </svg>
           </span>
           <p>
-            <strong>Codeberg</strong> runs Forgejo. In GitBoba, tap <strong>Add Account</strong> and choose the Codeberg preset, or enter <code>https://codeberg.org</code> for any Forgejo host. GitBoba checks the server and your token before saving.
+            <strong>Codeberg</strong> runs Forgejo. When you add a server, tap <strong>Use Codeberg</strong>. For any other Forgejo host, enter its address. GitBoba checks the server and your token before saving.
           </p>
         </div>
 
@@ -85,7 +85,7 @@
             <div class="docs-step-num">1</div>
             <div class="docs-step-body">
               <h3>Install GitBoba</h3>
-              <p>Download the app from the <a href="/download/">App Store</a>. GitBoba is free to use with your server. Open it and pick <strong>Demo</strong> to skip setup, or continue below for your own server. Optional <a href="/docs/#supporter">Supporter</a> adds layout options and GitBoba-only workflows — not standard Gitea or Forgejo features.</p>
+              <p>Download the app from the <a href="/download/">App Store</a>. GitBoba is free to use with your server. Open it and tap <strong>Try the Demo</strong> to look around first, or continue below for your own server. Optional <a href="/docs/#supporter">Supporter</a> adds layout options and GitBoba-only workflows — not standard Gitea or Forgejo features.</p>
               <figure class="docs-figure">
                 <img src="/images/screenshot-home-docs.png" width="390" height="844" loading="lazy" decoding="async" alt="GitBoba home screen — repos, pull requests, and issues on iPhone">
                 <figcaption>Home feed after you connect your server.</figcaption>
@@ -96,14 +96,14 @@
             <div class="docs-step-num">2</div>
             <div class="docs-step-body">
               <h3>Generate an API token</h3>
-              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong> (wording may vary slightly on Forgejo). Grant <code>read</code> access to what you want to browse. To commit and push from a working copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
+              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong> (wording may vary slightly on Forgejo). Grant <code>read</code> access to what you want to browse. To commit and push from a copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
             </div>
           </div>
           <div class="docs-step">
             <div class="docs-step-num">3</div>
             <div class="docs-step-body">
               <h3>Add your server</h3>
-              <p>Open GitBoba and tap <strong>Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code> or <code>https://codeberg.org</code>) and paste the API token. GitBoba detects Gitea vs Forgejo and verifies the connection before saving. Subpath installations like <code>https://git.example.com/gitea</code> are supported.</p>
+              <p>On the first screen, tap <strong>Add a Git Server</strong>. Later, it&rsquo;s <strong>Settings → Accounts → Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code> or <code>https://codeberg.org</code>) and paste the API token. GitBoba detects Gitea vs Forgejo and verifies the connection before saving. Subpath installations like <code>https://git.example.com/gitea</code> are supported.</p>
             </div>
           </div>
           <div class="docs-step">
@@ -115,6 +115,17 @@
           </div>
         </div>
 
+        <div class="section" id="without-a-server" style="margin-top: 2.5rem;">
+          <h2>Start without a server</h2>
+          <p>GitBoba has no account of its own, and you don&rsquo;t need a Git server to use it. The first screen also offers:</p>
+          <ul>
+            <li><strong>Open a Folder</strong> — edit files on your device, in iCloud Drive or in another Files location. See <a href="/docs/#working-copies">Files &amp; Git</a>.</li>
+            <li><strong>Connect to a Host</strong> — edit files and run commands on your own server over SSH. See <a href="/docs/#connections">Connections</a>.</li>
+            <li><strong>Chat with the Agent</strong> — ask about your code, with a model you choose. See <a href="/docs/#agent">Agent</a>.</li>
+            <li><strong>Try the Demo</strong> — sample repos, issues, runs and an SSH host. It&rsquo;s read-only, and nothing leaves your device.</li>
+          </ul>
+          <p>Tap <strong>Skip</strong> to go straight to Home. You can add any of these later, in any order.</p>
+        </div>
 
         <div class="section" id="sign-in-proxy" style="margin-top: 2.5rem;">
           <h2>Servers behind a sign-in page</h2>

@@ -5,7 +5,7 @@
 
 A native Gitea and Forgejo client for iPhone and iPad.
 
-Browse and manage your self-hosted [Gitea](https://gitea.io) or [Forgejo](https://forgejo.org) server — including [Codeberg](https://codeberg.org) — or try **Demo mode** with sample repos, issues, pull requests, and Actions. Repos, pull requests, issues, Actions, and notifications in a clean SwiftUI app.
+Browse and manage your self-hosted [Gitea](https://gitea.io) or [Forgejo](https://forgejo.org) server — including [Codeberg](https://codeberg.org) — or try **Demo mode** with sample repos, issues, pull requests, and Actions. No server? Open a folder or clone a Git repository and start editing. Repos, pull requests, issues, Actions, and notifications in a clean SwiftUI app.
 
 <img src="images/screenshot-home.png" alt="GitBoba Home Screen" width="300">
 
@@ -16,17 +16,17 @@ Browse and manage your self-hosted [Gitea](https://gitea.io) or [Forgejo](https:
 - **Explore** — browse organizations, teams, webhooks, and labels
 - **Repos** — repo detail, branches, commits, file tree, PRs, issues
 - **Actions** — live workflow runs, job logs, and artifact downloads
-- **Working Copies** — keep a repo on your device, edit it, then commit and push
-- **Agent** ([Preview](https://gitboba.app/preview/)) — chat about your repos using Ollama, Claude or an OpenAI-compatible server
+- **Files & Git** — clone a repo over HTTPS or SSH, or open a folder, edit it, then commit and push
+- **Agent** ([Preview](https://gitboba.app/preview/)) — chat about your repos and edit your files using Ollama, Claude or an OpenAI-compatible server
 - **Connections** ([Preview](https://gitboba.app/preview/)) — a terminal and your folders on your own servers, over SSH
 - **Widgets** — contributions, notifications, pull requests, and workflow runs
-- **Demo** — explore the app without connecting a server (1.18+)
+- **Demo** — explore the app without connecting a server. It's read-only
 
 ## Requirements
 
 - iOS / iPadOS 26+
-- A Gitea or Forgejo instance **or** Demo mode (no account)
-- An API token from your server (Settings → Applications → Generate Token) when not using Demo
+- For repos, issues, pull requests and Actions: a Gitea or Forgejo server and an API token (Settings → Applications → Generate Token), or Demo mode
+- For folders, Git clones, Connections and the Agent: no account
 
 ## Open source
 
@@ -37,7 +37,7 @@ Two of the pieces built for GitBoba are public:
 
 ## Privacy
 
-GitBoba collects no data. All credentials are stored locally in the system Keychain. Network traffic goes directly to your own servers, and to the AI provider you choose if you use the Agent.
+GitBoba collects no data. All credentials are stored locally in the system Keychain. Network traffic goes directly to the servers you add, and to the AI provider you choose if you use the Agent.
 
 [Full Privacy Policy](https://gitboba.app/privacy/)
 

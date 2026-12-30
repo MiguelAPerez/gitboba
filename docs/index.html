@@ -39,7 +39,7 @@
         <a href="#overview" class="docs-nav-item" data-page="overview">Overview</a>
         <a href="/docs/getting-started/" class="docs-nav-item">Getting started</a>
         <div class="docs-nav-group">Use GitBoba</div>
-        <a href="#working-copies" class="docs-nav-item" data-page="working-copies">Working copies</a>
+        <a href="#working-copies" class="docs-nav-item" data-page="working-copies">Files &amp; Git</a>
         <a href="#reading" class="docs-nav-item" data-page="reading">Reading</a>
         <a href="#markdown" class="docs-nav-item" data-page="markdown">Markdown support</a>
         <a href="#agent" class="docs-nav-item" data-page="agent">Agent</a>
@@ -72,7 +72,7 @@
       <article class="docs-page" id="overview" data-page="overview">
         <h1>Overview</h1>
         <p class="page-intro">
-          GitBoba is a native Gitea and Forgejo client for iPhone and iPad — connect self-hosted instances, Codeberg, or Demo mode. Browse repos, pull requests, issues, Actions, and notifications with zero data collection and credentials stored only in the iOS Keychain.
+          GitBoba is a native Gitea and Forgejo client for iPhone and iPad — connect self-hosted instances or Codeberg, open a folder of your own, or try Demo mode. Browse repos, pull requests, issues, Actions, and notifications with zero data collection and credentials stored only in the iOS Keychain.
         </p>
 
         <div class="section">
@@ -84,12 +84,12 @@
             <li><strong>Repos</strong> — branches, commits, file tree, PRs, and issues</li>
             <li><strong>Actions</strong> — live workflow runs, logs, and artifacts</li>
             <li><strong>Projects</strong> — kanban boards on Gitea 28 and later</li>
-            <li><strong>Working Copies</strong> — edit a branch on your device, find and replace, commit and push</li>
+            <li><strong>Files &amp; Git</strong> — clone a repository or open a folder, edit it, find and replace, commit and push</li>
             <li><strong>Reading</strong> — Markdown with an outline and find in page, docs folders as books, files as slides</li>
-            <li><strong>Agent</strong> — chat about your repos with a model you choose (<a href="/preview/">Preview</a>)</li>
+            <li><strong>Agent</strong> — chat about your repos and files with a model you choose (<a href="/preview/">Preview</a>)</li>
             <li><strong>Connections</strong> — a terminal and your folders on your own servers, over SSH (<a href="/preview/">Preview</a>)</li>
             <li><strong>Widgets</strong> — contributions, notifications, pull requests and workflow runs</li>
-            <li><strong>Demo</strong> — sample server on device, no account (1.18+)</li>
+            <li><strong>Demo</strong> — sample server and SSH host on device, no account. Look around freely; it saves no changes</li>
           </ul>
         </div>
 
@@ -97,14 +97,14 @@
           <h2>Requirements</h2>
           <ul>
             <li>iOS 26+ (iPhone and iPad)</li>
-            <li>A Gitea or Forgejo instance <em>or</em> Demo mode</li>
-            <li>An API token from your server when not using Demo</li>
+            <li>For repositories, issues, pull requests and Actions: a Gitea or Forgejo server and an API token, or Demo mode</li>
+            <li>For folders, Git clones, Connections and the Agent: no account</li>
           </ul>
         </div>
 
         <div class="section">
           <h2>In this documentation</h2>
-          <p>Use the sidebar to navigate between sections. <strong>Getting started</strong> covers Gitea, Forgejo, Codeberg, and Demo setup. <strong>Working copies</strong>, <strong>Reading</strong>, <strong>Markdown support</strong>, <strong>Agent</strong>, <strong>Accounts &amp; widgets</strong> and <strong>Appearance &amp; settings</strong> walk through editing on your device, reading docs, chatting about your repos, and making the app your own. <strong>Connections</strong> covers your own servers over SSH. <strong>Deep links</strong> explains how to open GitBoba from links on the web, and <strong>API coverage</strong> tracks which Gitea/Forgejo API areas the app currently supports. <strong>Supporter &amp; beta</strong> covers the optional purchase and the TestFlight beta.</p>
+          <p>Use the sidebar to navigate between sections. <strong>Getting started</strong> covers Gitea, Forgejo, Codeberg, and Demo setup. <strong>Files &amp; Git</strong>, <strong>Reading</strong>, <strong>Markdown support</strong>, <strong>Agent</strong>, <strong>Accounts &amp; widgets</strong> and <strong>Appearance &amp; settings</strong> walk through editing on your device, reading docs, chatting about your repos, and making the app your own. <strong>Connections</strong> covers your own servers over SSH. <strong>Deep links</strong> explains how to open GitBoba from links on the web, and <strong>API coverage</strong> tracks which Gitea/Forgejo API areas the app currently supports. <strong>Supporter &amp; beta</strong> covers the optional purchase and the TestFlight beta.</p>
         </div>
       </article>
 
@@ -112,7 +112,7 @@
       <article class="docs-page" id="getting-started" data-page="getting-started">
         <h1>Getting started</h1>
         <p class="page-intro">
-          Connect GitBoba to Gitea or Forgejo in a few steps, or use Demo mode with no server. All credentials stay on your device — nothing is sent to any third-party server. See also the dedicated <a href="/docs/getting-started/">Getting Started</a> page.
+          Connect GitBoba to Gitea or Forgejo in a few steps, open a folder, or use Demo mode with no server. All credentials stay on your device — nothing is sent to any third-party server. See also the dedicated <a href="/docs/getting-started/">Getting Started</a> page.
         </p>
 
         <div class="docs-steps">
@@ -131,14 +131,14 @@
             <div class="docs-step-num">2</div>
             <div class="docs-step-body">
               <h3>Generate an API token</h3>
-              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong>. Grant <code>read</code> access to what you want to browse. To commit and push from a working copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
+              <p>On your Gitea or Forgejo server, go to <strong>Settings → Applications → Generate Token</strong>. Grant <code>read</code> access to what you want to browse. To commit and push from a copy, the token also needs <code>write:repository</code>. Or skip this step: GitBoba can sign in with your password once and create a token for you.</p>
             </div>
           </div>
           <div class="docs-step">
             <div class="docs-step-num">3</div>
             <div class="docs-step-body">
               <h3>Add your server</h3>
-              <p>Open GitBoba and tap <strong>Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code>) and paste the API token. Subpath installations like <code>https://git.example.com/gitea</code> are supported. Behind Authelia, Authentik, Cloudflare Access or oauth2-proxy? See <a href="/docs/getting-started/#sign-in-proxy">Servers behind a sign-in page</a>.</p>
+              <p>On the first screen, tap <strong>Add a Git Server</strong>. Later, it&rsquo;s <strong>Settings → Accounts → Add Account</strong>. Enter your server URL (e.g. <code>https://gitea.example.com</code>) and paste the API token. Subpath installations like <code>https://git.example.com/gitea</code> are supported. Behind Authelia, Authentik, Cloudflare Access or oauth2-proxy? See <a href="/docs/getting-started/#sign-in-proxy">Servers behind a sign-in page</a>.</p>
             </div>
           </div>
           <div class="docs-step">
@@ -174,7 +174,9 @@
         <div class="section">
           <h2>Add a connection</h2>
           <p>Open <strong>Settings → SSH → SSH Connections</strong> and tap <strong>Add Connection</strong>. Enter the host, port and user, or paste <code>user@host:port</code> into <strong>Host</strong> to fill them in.</p>
-          <p>Sign in with a key or a password. GitBoba makes a new key on your device for each connection, in the Secure Enclave or as Ed25519, and its private half never leaves it. Copy the public key into <code>~/.ssh/authorized_keys</code> on the server.</p>
+          <p>Sign in with a key or a password. GitBoba can make a new key on your device, in the Secure Enclave or as Ed25519, and its private half never leaves it. To use a key you already have, tap <strong>Choose from Files…</strong>; GitBoba keeps its own copy in the Keychain.</p>
+          <p>To sign in with a YubiKey, tap <strong>Security Key&hellip;</strong> and plug it into the USB-C port. GitBoba can use a smart card key that&rsquo;s already on it, or make a new SSH key on a security key. The private half stays on the security key, and GitBoba never saves its PIN. Devices with a Lightning port don&rsquo;t show this option.</p>
+          <p>Your server needs the public half of the key. <strong>Add Key with Password</strong> signs in once with your password, adds one line to <code>~/.ssh/authorized_keys</code>, and forgets the password. Or choose <strong>Copy and Paste Instead</strong> and add the line yourself. When you remove a connection, GitBoba can take its key off the host too.</p>
           <p>The first time you connect, GitBoba shows the host key&rsquo;s fingerprint. Compare it with your server&rsquo;s before you tap <strong>Trust and Connect</strong>. If the key changes later, GitBoba refuses to connect until you forget the old one.</p>
         </div>
 
@@ -182,11 +184,20 @@
           <h2>Use a host</h2>
           <ul>
             <li><strong>Run a Command</strong> — runs one command and shows what it prints. Recent commands stay on your device.</li>
-            <li><strong>Open Terminal</strong> — a full terminal, with a row of keys such as esc, ctrl, tab and the arrows above the keyboard.</li>
+            <li><strong>Open Terminal</strong> — a full terminal, with a row of keys such as esc, ctrl, tab and the arrows above the keyboard. Programs such as vim and htop can use your mouse or trackpad, and VoiceOver reads the output. Coding agents such as Claude Code and OpenCode run here too, once they&rsquo;re installed on the host.</li>
             <li><strong>Open on This Host</strong> — pick a folder and edit its files in the code browser. Edits are saved on the host.</li>
           </ul>
-          <p>To commit and push from a folder, use <strong>Adopt This Folder…</strong> to match it with a branch on your Gitea or Forgejo server, or <strong>Check Out Here…</strong> to download a branch into an empty one.</p>
+          <p>If the folder is a Git repository, GitBoba uses the Git installed on the host. <strong>Changes</strong> lists what differs from the last commit, and you can <strong>Commit</strong> and <strong>Push</strong> from there. Commits use the name and email in the host&rsquo;s Git settings.</p>
+          <p>For a folder without Git, use <strong>Adopt This Folder…</strong> to match it with a branch on your Gitea or Forgejo server, or <strong>Check Out Here…</strong> to download a branch into an empty one.</p>
           <p class="docs-note">Nothing connects until you ask.</p>
+        </div>
+
+        <div class="section" id="coding-agents">
+          <h2>Chat with a coding agent on the host</h2>
+          <p>On iPad and the unfolded iPhone Duo, open a folder on a host and choose the <strong>Agent</strong> panel to chat with a coding agent beside your files. It works with Claude Code, OpenCode, Gemini CLI, Codex and other agents that speak the Agent Client Protocol (ACP). On iPhone, run your agent in the terminal instead.</p>
+          <p>The agent runs on your host, with its own account, model and settings. GitBoba looks for the ones you have and shows how to set up the others. It installs nothing and never asks for the agent&rsquo;s API key.</p>
+          <p>When the agent asks before it runs a command or changes a file, you answer in the chat. How often it asks depends on the mode you pick for it.</p>
+          <p class="docs-note">This isn&rsquo;t the <a href="#agent">Agent</a> that runs on your device. The panel is free on every connection you save, and its chats stay with the agent on the host. To see it first, open <strong>Tea House</strong> under Connections in <strong>Demo</strong>.</p>
         </div>
       </article>
 
@@ -374,18 +385,42 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
         </div>
       </article>
 
-      <!-- WORKING COPIES -->
+      <!-- FILES & GIT (the id stays working-copies for old links) -->
       <article class="docs-page" id="working-copies" data-page="working-copies">
-        <h1>Working copies</h1>
+        <h1>Files &amp; Git</h1>
         <p class="page-intro">
-          A working copy is a branch of a repository downloaded to your iPhone or iPad. Edit it offline in the code browser, find and replace across every file, then commit and push when you&rsquo;re ready. Working copies are free.
+          Keep code on your iPhone or iPad and edit it offline: a Git clone, a copy of a branch from your server, or any folder in Files. Find and replace across every file, then commit and push when you&rsquo;re ready. All of it is free.
         </p>
 
         <div class="section">
-          <h2>Start a copy</h2>
-          <p>Open a repository and tap <strong>Working Copies</strong> in its <strong>More</strong> section, then <strong>+</strong>. Pick a <strong>Branch</strong>, and under <strong>Download</strong> choose <strong>Everything</strong> or <strong>Choose Folders</strong>; files outside the folders you choose stay on the server.</p>
-          <p>The copy lands in <strong>Files › On My iPhone › GitBoba</strong> (or On My iPad), so other apps can open the same files. To keep it somewhere else, such as iCloud Drive, tap <strong>Link External Folder…</strong> and pick an empty folder. Removing a linked copy later only unlinks it; the files stay where they are.</p>
-          <p>All your copies are under <strong>Profile → ⋯ → Working Copies</strong>, on iPad in the sidebar, and on the Home card once you have one.</p>
+          <h2>Three ways to start</h2>
+          <p>Open <strong>Files</strong> and tap <strong>+</strong>:</p>
+          <ul>
+            <li><strong>Clone from a URL…</strong> — a full Git copy, history included, from any server with an HTTPS or SSH address. No account is needed.</li>
+            <li><strong>New Copy from a Repository</strong> — a branch from your Gitea or Forgejo server, kept in sync through that server.</li>
+            <li><strong>Open a Folder…</strong> — any folder in the Files app, to edit in place.</li>
+          </ul>
+          <p>In the list, a branch mark means a Git copy.</p>
+        </div>
+
+        <div class="section" id="git-copies">
+          <h2>Git copies</h2>
+          <p>Paste the repository&rsquo;s address into <strong>Clone from a URL</strong>, then pick the <strong>Branch</strong> and how much <strong>History</strong> to get. If the server asks you to sign in, GitBoba keeps the sign-in in the Keychain. For an SSH address, use the key of one of your connections or make a key that&rsquo;s only for Git.</p>
+          <ul>
+            <li><strong>Commit</strong> works offline. Set your name and email in <strong>Settings → Git</strong>.</li>
+            <li><strong>Check for Changes</strong> looks for new commits, and <strong>Pull</strong> brings them in. If you and the server both have new commits, <strong>Pull and Join</strong> combines them in one new commit.</li>
+            <li><strong>Push</strong> sends your commits. If the branch moved on, you can also push to a new branch.</li>
+            <li><strong>Branch</strong>, in <strong>About This Copy</strong>, switches branches.</li>
+          </ul>
+          <p>To turn a copy you already have into a Git copy, open <strong>About This Copy</strong> and tap <strong>Switch to Git…</strong>. Your changes stay as they are.</p>
+          <p class="docs-note">Git copies can&rsquo;t commit Git LFS files yet.</p>
+        </div>
+
+        <div class="section">
+          <h2>Copies from your server</h2>
+          <p>Open a repository and tap <strong>Copies</strong> in its <strong>More</strong> section, then <strong>+</strong>. Pick a <strong>Branch</strong>, and under <strong>Download</strong> choose <strong>Everything</strong> or <strong>Choose Folders</strong>; files outside the folders you choose stay on the server.</p>
+          <p>The copy lands in <strong>Files › On My iPhone › GitBoba</strong> (or On My iPad), so other apps can open the same files. To keep it somewhere else, such as iCloud Drive, tap <strong>Link an External Folder…</strong> and pick an empty folder. Removing a linked copy later only unlinks it; the files stay where they are.</p>
+          <p>All your copies and folders are under <strong>Profile → ⋯ → Files</strong>, on iPad in the sidebar, and on the Home card once you have one.</p>
           <div class="callout">
             <span class="callout-icon">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -394,7 +429,7 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
               <line x1="12" y1="8" x2="12.01" y2="8"/>
             </svg>
           </span>
-            <p>Files in a working copy can be opened from the Files app by anyone using the device while it&rsquo;s unlocked, even with App Lock on.</p>
+            <p>Files in a copy can be opened from the Files app by anyone using the device while it&rsquo;s unlocked, even with App Lock on.</p>
           </div>
         </div>
 
@@ -411,6 +446,7 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
 
         <div class="section">
           <h2>Sync, commit and push</h2>
+          <p>This is for copies from your server. Git copies are <a href="#git-copies">described above</a>.</p>
           <p><strong>Sync</strong> checks the server for new commits. When the branch has moved on, the button shows how many, and <strong>Pull</strong> brings them in; anything it replaces can be put back with Undo.</p>
           <p><strong>Commit</strong> opens <strong>Commit Changes</strong>: write a message, commit to <strong>This Branch</strong> or a <strong>New Branch</strong>, then <strong>Commit &amp; Push</strong> or <strong>Commit &amp; Open Pull Request</strong>. The push is one atomic commit: if a file changed on the server since your last sync, nothing is written, and GitBoba offers to pull and compare, commit the other files, or overwrite the server&rsquo;s version.</p>
           <p>Pushing needs a token with <code>write:repository</code>.</p>
@@ -426,13 +462,13 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
       <article class="docs-page" id="reading" data-page="reading">
         <h1>Reading</h1>
         <p class="page-intro">
-          GitBoba renders Markdown from your server and your working copies, with tools for long documents, docs folders and talks. All of it is free. For which syntax is supported, including Docusaurus, see <a href="#markdown">Markdown support</a>.
+          GitBoba renders Markdown from your server and your files, with tools for long documents, docs folders and talks. All of it is free. For which syntax is supported, including Docusaurus, see <a href="#markdown">Markdown support</a>.
         </p>
 
         <div class="section">
           <h2>Reading tools</h2>
           <ul>
-            <li><strong>Outline</strong> — jump to any heading. In a working copy, it also lists the notes that link to this one under <strong>Linked From</strong>.</li>
+            <li><strong>Outline</strong> — jump to any heading. In a copy, it also lists the notes that link to this one under <strong>Linked From</strong>.</li>
             <li><strong>Find in Page</strong> — search the document, with next and previous match.</li>
             <li><strong>Focus</strong> — hide the toolbars; <strong>Show Toolbars</strong> brings them back.</li>
             <li><strong>Link peeks and footnotes</strong> — long-press a link to another file to peek at it without leaving the page; footnotes open in a popover.</li>
@@ -443,7 +479,7 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
 
         <div class="section">
           <h2>Read a folder as a book</h2>
-          <p>Any folder with Markdown files can be read as a book: choose <strong>Read as Book</strong> from the folder&rsquo;s menu, in a repository or a working copy. <strong>Contents</strong> lists every page.</p>
+          <p>Any folder with Markdown files can be read as a book: choose <strong>Read as Book</strong> from the folder&rsquo;s menu, in a repository or a copy. <strong>Contents</strong> lists every page.</p>
         </div>
 
         <div class="section">
@@ -454,7 +490,7 @@ https://gitea.example.com/alice/my-repo/commit/deadbeef</code></pre>
 
         <div class="section">
           <h2>Search notes</h2>
-          <p>In a working copy, <strong>Search Notes</strong> searches the text of every Markdown file in the copy.</p>
+          <p>In a copy, <strong>Search Notes</strong> searches the text of every Markdown file in the copy.</p>
         </div>
       </article>
 
@@ -590,7 +626,7 @@ export default run;
       <article class="docs-page" id="agent" data-page="agent">
         <h1>Agent <span class="docs-optional-tag">Preview</span></h1>
         <p class="page-intro">
-          The Agent is a chat that answers questions about your repositories, issues, pull requests and Actions runs, and can make small changes for you. It has no model of its own: you connect one you choose. <a href="/preview/">What Preview means</a>.
+          The Agent is a chat that answers questions about your repositories, issues, pull requests, Actions runs and files, and can make changes for you. It has no model of its own: you connect one you choose. <a href="/preview/">What Preview means</a>.
         </p>
 
         <div class="section">
@@ -608,12 +644,20 @@ export default run;
         <div class="section">
           <h2>Start a chat</h2>
           <p>Tap <strong>New Chat</strong> on Home&rsquo;s <strong>Agent</strong> card. Chats are saved on your device and left out of backups. You can keep five for free; delete one to make room.</p>
+          <p>You don&rsquo;t need a Git server. Without one, start from <strong>Chat with the Agent</strong> on the first screen, or <strong>Settings → Agent Chats</strong>.</p>
+          <p>To speak a message, tap the microphone. Your speech is turned into text on your device, and nothing is sent until you tap Send.</p>
         </div>
 
         <div class="section">
           <h2>What it can read</h2>
           <p><strong>Read Limits</strong>, on each model setup, decide what a chat may look up: the repository it was opened from, ones you pick, or everything you can see, and which kinds of data. With a provider outside your network, private repositories stay off until you turn on <strong>Include Private Repos</strong>.</p>
           <p>Before the first message goes to a hosted provider, GitBoba shows what will be sent and where, and waits for you to allow it. <strong>Stop Sharing</strong> in <strong>Settings → Agent</strong> takes that back. Your Gitea or Forgejo token is never sent to a model provider. More in the <a href="/privacy/#agent">privacy policy</a>.</p>
+        </div>
+
+        <div class="section" id="agent-files">
+          <h2>Work on your files</h2>
+          <p>Tap <strong>Files</strong> in the message box and pick a copy, a folder or a folder on a connection. The Agent can then read and search the files in it, change them, and make new ones. What it reads goes to the model you chose.</p>
+          <p>Each change shows as a card, and nothing is saved until you approve it. If you set the file tools to <strong>Auto</strong>, edits are saved without asking, but only in a copy on your device. Folders in Files, connections and copies that sync automatically always ask. Files that may hold secrets, such as <code>.env</code>, always ask before they&rsquo;re read. <strong>Undo</strong> puts a file back as it was.</p>
         </div>
 
         <div class="section">
@@ -873,6 +917,10 @@ export default run;
           return { page: 'deep-links', sub: null };
         }
         if (hash === 'pro') hash = 'supporter'; // old #pro links
+        // A section inside a page, such as #git-copies.
+        var target = document.getElementById(hash);
+        var page = target && target.closest('.docs-page');
+        if (page && page !== target) return { page: page.dataset.page, sub: hash };
         return { page: hash, sub: null };
       }
 
